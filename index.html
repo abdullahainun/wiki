@@ -3,49 +3,38 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Perpustakaan Modul — SMK Maskumambang</title>
+  <title>Index of /smkm-docs — SMK Maskumambang</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --paper: #f7f4ee;
-      --surface: #ffffff;
-      --surface-subtle: #f1ece2;
-      --border: #e4ddd0;
-      --border-strong: #d3c9b7;
-      --ink: #1c1917;
-      --ink-secondary: #57534e;
-      --ink-muted: #78716c;
-      --accent: #14532d;
-      --accent-soft: #e6f2ec;
-      --gold: #b48a3e;
-      --shelf-line: #d6cbb8;
-      --shadow-card: 0 1px 2px rgba(28, 25, 23, 0.04), 0 6px 18px rgba(28, 25, 23, 0.04);
-      --shadow-book: -3px 6px 14px rgba(15, 23, 42, 0.22), 0 2px 4px rgba(15, 23, 42, 0.14);
-      --shadow-book-hover: -6px 14px 24px rgba(15, 23, 42, 0.28), 0 4px 8px rgba(15, 23, 42, 0.16);
+      --bg: #ffffff;
+      --bg-subtle: #f6f8fa;
+      --row-hover: #f3f6f9;
+      --border: #d0d7de;
+      --border-muted: #e5e9ef;
+      --ink: #1f2328;
+      --ink-secondary: #59636e;
+      --ink-muted: #6e7781;
+      --link: #0969da;
+      --badge-bg: #eef2f6;
 
-      --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
       --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
-      --font-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
     }
 
     html[data-theme="dark"] {
-      --paper: #111215;
-      --surface: #181a1f;
-      --surface-subtle: #1f2229;
-      --border: #2a2e38;
-      --border-strong: #393f4d;
-      --ink: #f3efe6;
-      --ink-secondary: #b5b0a6;
-      --ink-muted: #8a857c;
-      --accent: #5eead4;
-      --accent-soft: rgba(94, 234, 212, 0.12);
-      --gold: #d9b262;
-      --shelf-line: #2e333f;
-      --shadow-card: 0 2px 6px rgba(0, 0, 0, 0.35);
-      --shadow-book: -4px 8px 18px rgba(0, 0, 0, 0.55);
-      --shadow-book-hover: -8px 16px 28px rgba(0, 0, 0, 0.68);
+      --bg: #0d1117;
+      --bg-subtle: #161b22;
+      --row-hover: #1c2128;
+      --border: #30363d;
+      --border-muted: #21262d;
+      --ink: #e6edf3;
+      --ink-secondary: #9198a1;
+      --ink-muted: #7d8590;
+      --link: #58a6ff;
+      --badge-bg: #21262d;
     }
 
     * {
@@ -56,569 +45,358 @@
 
     body {
       font-family: var(--font-sans);
-      background: var(--paper);
+      background: var(--bg);
       color: var(--ink);
-      line-height: 1.6;
+      line-height: 1.55;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
       -webkit-font-smoothing: antialiased;
-      transition: background-color 0.2s ease, color 0.2s ease;
     }
 
     .container {
-      max-width: 1120px;
-      margin: 0 auto;
+      max-width: 960px;
       width: 100%;
-      padding: 0 1.5rem;
+      margin: 0 auto;
+      padding: 0 1.25rem;
     }
 
-    /* Top Bar */
+    /* Top Breadcrumb Bar */
     .topbar {
       border-bottom: 1px solid var(--border);
-      background: var(--surface);
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      backdrop-filter: blur(8px);
+      background: var(--bg-subtle);
     }
 
     .topbar-inner {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 64px;
+      height: 52px;
       gap: 1rem;
     }
 
-    .brand {
+    .breadcrumb {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
       display: flex;
       align-items: center;
-      gap: 0.75rem;
-      text-decoration: none;
-      color: var(--ink);
-    }
-
-    .brand-mark {
-      width: 34px;
-      height: 34px;
-      border-radius: 7px;
-      background: linear-gradient(145deg, #14453d, #0d2e28);
-      color: #f4e6c1;
-      display: grid;
-      place-items: center;
-      font-family: var(--font-serif);
-      font-weight: 700;
-      font-size: 1.05rem;
-      box-shadow: inset 2px 0 0 rgba(255, 255, 255, 0.16), 0 2px 6px rgba(0, 0, 0, 0.15);
-    }
-
-    .brand-text {
-      display: flex;
-      flex-direction: column;
-      line-height: 1.2;
-    }
-
-    .brand-title {
-      font-family: var(--font-serif);
-      font-size: 1.12rem;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-    }
-
-    .brand-sub {
-      font-size: 0.72rem;
+      gap: 0.35rem;
       color: var(--ink-muted);
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
+    }
+
+    .breadcrumb a {
+      color: var(--link);
+      text-decoration: none;
       font-weight: 600;
     }
 
-    .topbar-actions {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
+    .breadcrumb a:hover {
+      text-decoration: underline;
     }
 
-    .catalog-pill {
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      color: var(--ink-secondary);
-      background: var(--surface-subtle);
-      border: 1px solid var(--border);
-      padding: 0.3rem 0.65rem;
-      border-radius: 999px;
-      display: none;
-    }
-
-    @media (min-width: 640px) {
-      .catalog-pill {
-        display: inline-block;
-      }
+    .breadcrumb .current {
+      color: var(--ink);
+      font-weight: 500;
     }
 
     .theme-btn {
       appearance: none;
       border: 1px solid var(--border);
-      background: var(--surface-subtle);
-      color: var(--ink);
-      font-family: var(--font-sans);
-      font-size: 0.8rem;
-      font-weight: 600;
-      padding: 0.42rem 0.8rem;
-      border-radius: 8px;
+      background: var(--bg);
+      color: var(--ink-secondary);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      padding: 0.3rem 0.65rem;
+      border-radius: 6px;
       cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      transition: border-color 0.15s ease, background-color 0.15s ease;
     }
 
     .theme-btn:hover {
-      border-color: var(--border-strong);
+      color: var(--ink);
+      border-color: var(--ink-muted);
     }
 
-    /* Editorial Masthead */
-    .hero {
-      padding: 3rem 0 2.25rem;
-      border-bottom: 1px solid var(--border);
-      background:
-        radial-gradient(circle at 88% 15%, rgba(180, 138, 62, 0.09), transparent 45%),
-        radial-gradient(circle at 10% 90%, rgba(20, 83, 45, 0.06), transparent 40%),
-        var(--paper);
+    /* Header */
+    .repo-header {
+      padding: 2rem 0 1.5rem;
     }
 
-    .hero-kicker {
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: var(--gold);
-      margin-bottom: 0.75rem;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
+    .repo-header h1 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      margin-bottom: 0.35rem;
     }
 
-    .hero-kicker::before {
-      content: "";
-      width: 22px;
-      height: 1.5px;
-      background: var(--gold);
-    }
-
-    .hero h1 {
-      font-family: var(--font-serif);
-      font-size: clamp(2rem, 4.2vw, 3.1rem);
-      font-weight: 600;
-      line-height: 1.12;
-      letter-spacing: -0.02em;
-      max-width: 780px;
-      margin-bottom: 0.9rem;
-    }
-
-    .hero h1 em {
-      font-style: italic;
-      font-weight: 500;
-      color: var(--accent);
-    }
-
-    .hero-desc {
+    .repo-desc {
+      font-size: 0.92rem;
       color: var(--ink-secondary);
-      max-width: 660px;
-      font-size: 0.98rem;
-      margin-bottom: 1.75rem;
+      margin-bottom: 0.85rem;
+      max-width: 680px;
     }
 
-    /* Controls: Search + Filter Tabs */
+    .repo-meta {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.25rem;
+    }
+
+    /* Controls */
     .controls {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 1rem;
+      gap: 0.75rem;
+      padding-bottom: 1.25rem;
     }
 
-    .tabs {
+    .filter-group {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.45rem;
+      gap: 0.35rem;
     }
 
-    .tab-btn {
+    .filter-btn {
       appearance: none;
       border: 1px solid var(--border);
-      background: var(--surface);
+      background: var(--bg);
       color: var(--ink-secondary);
-      font-family: var(--font-sans);
-      font-size: 0.83rem;
-      font-weight: 600;
-      padding: 0.48rem 0.95rem;
-      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      padding: 0.32rem 0.7rem;
+      border-radius: 6px;
       cursor: pointer;
-      transition: all 0.15s ease;
     }
 
-    .tab-btn:hover {
-      border-color: var(--border-strong);
+    .filter-btn:hover {
+      background: var(--bg-subtle);
       color: var(--ink);
     }
 
-    .tab-btn.active {
+    .filter-btn.active {
       background: var(--ink);
-      color: var(--paper);
+      color: var(--bg);
       border-color: var(--ink);
     }
 
-    .search-box {
+    .search-wrap {
       position: relative;
-      flex: 1 1 260px;
-      max-width: 360px;
+      flex: 1 1 220px;
+      max-width: 300px;
     }
 
-    .search-box input {
+    .search-wrap input {
       width: 100%;
-      padding: 0.58rem 2.4rem 0.58rem 2.3rem;
+      padding: 0.38rem 2rem 0.38rem 0.7rem;
       border: 1px solid var(--border);
-      border-radius: 10px;
-      background: var(--surface);
+      border-radius: 6px;
+      background: var(--bg);
       color: var(--ink);
-      font-family: var(--font-sans);
-      font-size: 0.88rem;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
       outline: none;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
 
-    .search-box input:focus {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px var(--accent-soft);
-    }
-
-    .search-icon {
-      position: absolute;
-      left: 0.8rem;
-      top: 50%;
-      transform: translateY(-50%);
-      color: var(--ink-muted);
-      pointer-events: none;
-      font-size: 0.9rem;
+    .search-wrap input:focus {
+      border-color: var(--link);
     }
 
     .search-kbd {
       position: absolute;
-      right: 0.65rem;
+      right: 0.5rem;
       top: 50%;
       transform: translateY(-50%);
       font-family: var(--font-mono);
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       color: var(--ink-muted);
       border: 1px solid var(--border);
-      background: var(--surface-subtle);
-      padding: 0.08rem 0.38rem;
+      padding: 0 0.32rem;
       border-radius: 4px;
       pointer-events: none;
     }
 
-    /* Main Bookshelves */
+    /* Main Directory Tables */
     main {
       flex: 1;
-      padding: 2.5rem 0 4rem;
+      padding-bottom: 3rem;
     }
 
-    .shelf {
-      margin-bottom: 3rem;
-    }
-
-    .shelf:last-of-type {
-      margin-bottom: 1rem;
-    }
-
-    .shelf-header {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      padding-bottom: 0.75rem;
+    .dir-section {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
       margin-bottom: 1.5rem;
-      border-bottom: 2px solid var(--shelf-line);
+      background: var(--bg);
     }
 
-    .shelf-title-group {
+    .dir-header {
+      background: var(--bg-subtle);
+      border-bottom: 1px solid var(--border);
+      padding: 0.65rem 1rem;
       display: flex;
-      align-items: baseline;
+      align-items: center;
+      justify-content: space-between;
       gap: 0.75rem;
-      flex-wrap: wrap;
-    }
-
-    .shelf-index {
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      font-weight: 600;
-      color: var(--gold);
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-    }
-
-    .shelf-title {
-      font-family: var(--font-serif);
-      font-size: 1.45rem;
-      font-weight: 600;
-      letter-spacing: -0.01em;
-    }
-
-    .shelf-meta {
       font-size: 0.82rem;
+    }
+
+    .dir-path {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .dir-label {
+      font-family: var(--font-sans);
+      font-weight: 500;
+      color: var(--ink-secondary);
+      margin-left: 0.35rem;
+    }
+
+    .dir-count {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+
+    .repo-row {
+      display: grid;
+      grid-template-columns: 165px 1fr 125px;
+      gap: 0.75rem 1rem;
+      padding: 0.9rem 1rem;
+      text-decoration: none;
+      color: inherit;
+      border-bottom: 1px solid var(--border-muted);
+      align-items: start;
+      transition: background-color 0.1s ease;
+    }
+
+    .repo-row:last-child {
+      border-bottom: none;
+    }
+
+    .repo-row:hover {
+      background: var(--row-hover);
+    }
+
+    .col-slug {
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--link);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding-top: 0.1rem;
+    }
+
+    .repo-row:hover .col-slug {
+      text-decoration: underline;
+    }
+
+    .icon {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
       color: var(--ink-muted);
     }
 
-    .shelf-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(460px, 1fr));
-      gap: 1.5rem;
+    .col-info {
+      min-width: 0;
     }
 
-    @media (max-width: 560px) {
-      .shelf-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    /* Book Card (Physical Book Cover + Catalog Metadata) */
-    .book-card {
-      display: grid;
-      grid-template-columns: 146px 1fr;
-      gap: 1.35rem;
-      padding: 1.25rem;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      text-decoration: none;
-      color: inherit;
-      box-shadow: var(--shadow-card);
-      transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
-      align-items: center;
-    }
-
-    .book-card:hover {
-      border-color: var(--border-strong);
-      transform: translateY(-2px);
-    }
-
-    @media (max-width: 520px) {
-      .book-card {
-        grid-template-columns: 1fr;
-        justify-items: start;
-      }
-    }
-
-    /* Tactile Book Cover */
-    .book-cover {
-      width: 146px;
-      height: 198px;
-      border-radius: 3px 9px 9px 3px;
-      padding: 1rem 0.9rem 0.85rem 1.2rem;
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      color: #f8f5ef;
-      box-shadow: var(--shadow-book);
-      transition: transform 0.22s ease, box-shadow 0.22s ease;
-      overflow: hidden;
-      flex-shrink: 0;
-    }
-
-    .book-card:hover .book-cover {
-      transform: translateY(-4px) rotate(-0.8deg);
-      box-shadow: var(--shadow-book-hover);
-    }
-
-    /* Realistic Book Spine & Crease */
-    .book-cover::before {
-      content: "";
-      position: absolute;
-      inset: 0 auto 0 0;
-      width: 14px;
-      background: linear-gradient(
-        90deg,
-        rgba(0, 0, 0, 0.32) 0%,
-        rgba(255, 255, 255, 0.16) 55%,
-        rgba(0, 0, 0, 0.22) 85%,
-        transparent 100%
-      );
-    }
-
-    /* Subtle Page Edges on Right */
-    .book-cover::after {
-      content: "";
-      position: absolute;
-      inset: 4px 0 4px auto;
-      width: 3px;
-      background: repeating-linear-gradient(
-        180deg,
-        rgba(255, 255, 255, 0.38) 0px,
-        rgba(255, 255, 255, 0.38) 1px,
-        rgba(0, 0, 0, 0.08) 2px
-      );
-      opacity: 0.7;
-    }
-
-    /* Cloth Cover Themes per Grade */
-    .cover-k10 {
-      background: linear-gradient(155deg, #1b564c 0%, #113b34 65%, #0c2b26 100%);
-    }
-
-    .cover-k11 {
-      background: linear-gradient(155deg, #1e3a5f 0%, #142844 65%, #0e1c31 100%);
-    }
-
-    .cover-k12 {
-      background: linear-gradient(155deg, #682536 0%, #4b1826 65%, #36101b 100%);
-    }
-
-    .cover-code {
-      font-family: var(--font-mono);
-      font-size: 0.65rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: rgba(244, 230, 193, 0.88);
-      border-bottom: 1px solid rgba(244, 230, 193, 0.25);
-      padding-bottom: 0.35rem;
-    }
-
-    .cover-title {
-      font-family: var(--font-serif);
-      font-size: 1.02rem;
+    .row-title {
+      font-size: 0.94rem;
       font-weight: 600;
-      line-height: 1.25;
-      color: #ffffff;
-      margin: 0.45rem 0 auto;
-    }
-
-    .cover-footer {
-      font-family: var(--font-mono);
-      font-size: 0.62rem;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: rgba(255, 255, 255, 0.72);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding-top: 0.4rem;
-      border-top: 1px solid rgba(255, 255, 255, 0.16);
-    }
-
-    /* Book Details */
-    .book-info {
-      display: flex;
-      flex-direction: column;
-      height: 100%;
-    }
-
-    .book-eyebrow {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      font-weight: 600;
-      color: var(--gold);
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      margin-bottom: 0.35rem;
-    }
-
-    .book-info h3 {
-      font-family: var(--font-serif);
-      font-size: 1.24rem;
-      font-weight: 600;
-      line-height: 1.28;
-      margin-bottom: 0.5rem;
       color: var(--ink);
+      margin-bottom: 0.2rem;
     }
 
-    .book-info p {
-      font-size: 0.87rem;
+    .row-desc {
+      font-size: 0.84rem;
       color: var(--ink-secondary);
-      margin-bottom: 0.9rem;
-      flex: 1;
+      margin-bottom: 0.45rem;
     }
 
-    .book-tags {
+    .row-topics {
+      font-family: var(--font-mono);
+      font-size: 0.71rem;
+      color: var(--ink-muted);
       display: flex;
       flex-wrap: wrap;
       gap: 0.35rem;
-      margin-bottom: 0.95rem;
     }
 
-    .book-tag {
-      font-size: 0.72rem;
-      font-weight: 500;
-      padding: 0.18rem 0.5rem;
-      border-radius: 5px;
-      background: var(--surface-subtle);
-      border: 1px solid var(--border);
-      color: var(--ink-secondary);
+    .topic {
+      background: var(--badge-bg);
+      padding: 0.08rem 0.42rem;
+      border-radius: 4px;
     }
 
-    .book-cta {
-      font-size: 0.84rem;
-      font-weight: 600;
-      color: var(--accent);
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
+    .col-meta {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+      text-align: right;
+      padding-top: 0.15rem;
+      white-space: nowrap;
     }
 
-    .book-card:hover .book-cta span {
-      transform: translateX(3px);
-    }
+    @media (max-width: 720px) {
+      .repo-row {
+        grid-template-columns: 1fr;
+        gap: 0.35rem;
+      }
 
-    .book-cta span {
-      display: inline-block;
-      transition: transform 0.15s ease;
+      .col-meta {
+        text-align: left;
+        padding-top: 0.2rem;
+      }
+
+      .dir-label {
+        display: none;
+      }
     }
 
     /* Empty State */
     .empty-state {
       display: none;
-      text-align: center;
-      padding: 3.5rem 1.5rem;
-      border: 1px dashed var(--border-strong);
-      border-radius: 14px;
-      background: var(--surface);
-    }
-
-    .empty-state h3 {
-      font-family: var(--font-serif);
-      font-size: 1.35rem;
-      margin-bottom: 0.4rem;
-    }
-
-    .empty-state p {
-      color: var(--ink-secondary);
-      font-size: 0.9rem;
-      margin-bottom: 1rem;
-    }
-
-    .reset-btn {
-      appearance: none;
-      border: 1px solid var(--border-strong);
-      background: var(--surface-subtle);
-      color: var(--ink);
-      font-family: var(--font-sans);
-      font-size: 0.84rem;
-      font-weight: 600;
-      padding: 0.45rem 1rem;
+      border: 1px solid var(--border);
       border-radius: 8px;
+      padding: 2rem 1rem;
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      color: var(--ink-secondary);
+      background: var(--bg-subtle);
+    }
+
+    .empty-state button {
+      margin-top: 0.75rem;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      padding: 0.3rem 0.7rem;
+      border-radius: 6px;
       cursor: pointer;
     }
 
-    /* Footer Colophon */
+    /* Footer */
     footer {
       border-top: 1px solid var(--border);
-      background: var(--surface);
-      padding: 1.75rem 0;
-      font-size: 0.84rem;
+      padding: 1.25rem 0;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
       color: var(--ink-muted);
     }
 
@@ -626,13 +404,7 @@
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
-      align-items: center;
-      gap: 0.75rem;
-    }
-
-    .footer-mono {
-      font-family: var(--font-mono);
-      font-size: 0.76rem;
+      gap: 0.5rem;
     }
 
     .hidden {
@@ -643,221 +415,199 @@
 <body>
   <header class="topbar">
     <div class="container topbar-inner">
-      <a class="brand" href="./">
-        <div class="brand-mark">M</div>
-        <div class="brand-text">
-          <span class="brand-title">SMKM Library</span>
-          <span class="brand-sub">SMK Maskumambang</span>
-        </div>
-      </a>
-      <div class="topbar-actions">
-        <span class="catalog-pill">6 Buku &middot; 20 Modul &middot; TJKT</span>
-        <button id="themeToggle" class="theme-btn" type="button" aria-label="Ganti tema">
-          <span id="themeIcon">&#9790;</span>
-          <span id="themeLabel">Gelap</span>
-        </button>
-      </div>
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="./">smkm-docs</a>
+        <span>/</span>
+        <span class="current">books</span>
+      </nav>
+      <button id="themeToggle" class="theme-btn" type="button">theme: light</button>
     </div>
   </header>
 
-  <section class="hero">
-    <div class="container">
-      <div class="hero-kicker">Katalog Modul Digital</div>
-      <h1>Perpustakaan Materi &amp; Praktikum <em>SMK Maskumambang</em></h1>
-      <p class="hero-desc">
-        Koleksi buku ajar terstruktur dari Kelas 10 hingga Kelas 12—dilengkapi diagram arsitektur, panduan praktikum lab, serta simulasi Uji Kompetensi Keahlian (UKK).
+  <div class="container">
+    <section class="repo-header">
+      <h1>SMK Maskumambang &mdash; Course Repository</h1>
+      <p class="repo-desc">
+        Indeks materi pembelajaran dan panduan praktikum jurusan Teknik Jaringan Komputer &amp; Telekomunikasi (TJKT) Kelas 10&ndash;12.
       </p>
+      <div class="repo-meta">
+        <span>branch: main</span>
+        <span>books: 6</span>
+        <span>modules: 20</span>
+        <span>engine: mdBook</span>
+      </div>
+    </section>
 
-      <div class="controls">
-        <div class="tabs" role="tablist" aria-label="Filter Tingkat Kelas">
-          <button class="tab-btn active" data-filter="all" type="button">Semua (6)</button>
-          <button class="tab-btn" data-filter="k10" type="button">Kelas 10</button>
-          <button class="tab-btn" data-filter="k11" type="button">Kelas 11</button>
-          <button class="tab-btn" data-filter="k12" type="button">Kelas 12</button>
-        </div>
+    <div class="controls">
+      <div class="filter-group" role="tablist" aria-label="Filter direktori kelas">
+        <button class="filter-btn active" data-filter="all" type="button">all</button>
+        <button class="filter-btn" data-filter="k10" type="button">kelas-10/</button>
+        <button class="filter-btn" data-filter="k11" type="button">kelas-11/</button>
+        <button class="filter-btn" data-filter="k12" type="button">kelas-12/</button>
+      </div>
 
-        <div class="search-box">
-          <span class="search-icon">&#128269;</span>
-          <input id="searchInput" type="search" placeholder="Cari topik: subnetting, mikrotik, docker, ukk..." autocomplete="off" />
-          <span class="search-kbd">/</span>
-        </div>
+      <div class="search-wrap">
+        <input id="searchInput" type="search" placeholder="filter packages..." autocomplete="off" />
+        <span class="search-kbd">/</span>
       </div>
     </div>
-  </section>
 
-  <main>
-    <div class="container">
-      <!-- RAK 01: KELAS 10 -->
-      <section class="shelf" data-grade="k10">
-        <div class="shelf-header">
-          <div class="shelf-title-group">
-            <span class="shelf-index">Rak 01</span>
-            <h2 class="shelf-title">Kelas 10 &mdash; Fase E (Fondasi TJKT)</h2>
+    <main>
+      <!-- kelas-10/ -->
+      <section class="dir-section" data-grade="k10">
+        <div class="dir-header">
+          <div class="dir-path">
+            <svg class="icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M1.75 1A1.75 1.75 0 0 0 0 2.75v10.5C0 14.216.784 15 1.75 15h12.5A1.75 1.75 0 0 0 16 13.25v-8.5A1.75 1.75 0 0 0 14.25 3H7.5a.25.25 0 0 1-.2-.1l-.9-1.2C6.07 1.26 5.55 1 5 1H1.75Z"/></svg>
+            <span>kelas-10/</span>
+            <span class="dir-label">&mdash; Fase E (Fondasi Hardware, Logika, &amp; Alat Ukur)</span>
           </div>
-          <span class="shelf-meta">Semester 1 &amp; 2 &middot; 2 Buku</span>
+          <span class="dir-count">2 books</span>
         </div>
 
-        <div class="shelf-grid">
-          <a class="book-card" href="./tjkt-10-s1/" data-grade="k10" data-search="kelas 10 semester 1 k3lh esd profesi perakitan komputer pc bios uefi troubleshooting hardware partisi mbr gpt rufus ventoy virtualbox instalasi os windows linux backup">
-            <div class="book-cover cover-k10">
-              <div class="cover-code">TJKT &middot; 10.1</div>
-              <div class="cover-title">K3LH, Perakitan PC, &amp; Instalasi OS</div>
-              <div class="cover-footer"><span>Sem 1</span><span>3 Modul</span></div>
+        <a class="repo-row" href="./tjkt-10-s1/" data-grade="k10" data-search="kelas 10 semester 1 k3lh esd profesi perakitan komputer pc bios uefi troubleshooting hardware partisi mbr gpt rufus ventoy virtualbox instalasi os windows linux backup">
+          <div class="col-slug">
+            <svg class="icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M0 1.75A.75.75 0 0 1 .75 1h4.253c1.227 0 2.317.59 3 1.501A3.743 3.743 0 0 1 11.006 1h4.245a.75.75 0 0 1 .75.75v10.5a.75.75 0 0 1-.75.75h-4.507a2.25 2.25 0 0 0-1.591.659l-.622.621a.75.75 0 0 1-1.06 0l-.622-.621A2.25 2.25 0 0 0 5.258 13H.75a.75.75 0 0 1-.75-.75Zm7.251 10.324.004-5.073-.002-2.253A2.25 2.25 0 0 0 5.003 2.5H1.5v9h3.757a3.75 3.75 0 0 1 1.994.574ZM8.755 4.75l-.004 7.322a3.752 3.752 0 0 1 1.992-.572H14.5v-9h-3.495a2.25 2.25 0 0 0-2.25 2.25Z"/></svg>
+            <span>tjkt-10-s1/</span>
+          </div>
+          <div class="col-info">
+            <div class="row-title">K3LH, Perakitan PC, &amp; Instalasi Sistem Operasi</div>
+            <div class="row-desc">Peta karier TJKT, keselamatan kerja lab (ESD &amp; 5R), perakitan PC, BIOS/UEFI, partisi MBR/GPT, dan instalasi OS di VirtualBox.</div>
+            <div class="row-topics">
+              <span class="topic">k3lh</span>
+              <span class="topic">hardware</span>
+              <span class="topic">bios-uefi</span>
+              <span class="topic">instalasi-os</span>
             </div>
-            <div class="book-info">
-              <div class="book-eyebrow">Semester 1 &middot; Ganjil</div>
-              <h3>Fondasi Hardware, K3LH, &amp; Sistem Operasi</h3>
-              <p>Pengenalan karier TJKT, keselamatan kerja lab (ESD &amp; 5R), perakitan PC desktop, pengaturan BIOS/UEFI, hingga instalasi OS di VirtualBox.</p>
-              <div class="book-tags">
-                <span class="book-tag">K3LH &amp; ESD</span>
-                <span class="book-tag">Perakitan PC</span>
-                <span class="book-tag">BIOS / UEFI</span>
-                <span class="book-tag">Instalasi OS</span>
-              </div>
-              <div class="book-cta">Baca Buku <span>&rarr;</span></div>
-            </div>
-          </a>
+          </div>
+          <div class="col-meta">sem-1 &middot; 3 mod</div>
+        </a>
 
-          <a class="book-card" href="./tjkt-10-s2/" data-grade="k10" data-search="kelas 10 semester 2 biner desimal oktal heksadesimal gerbang logika and or not xor algoritma flowchart python variabel percabangan perulangan telekomunikasi ftth olt odp ont multimeter lan tester fiber optik">
-            <div class="book-cover cover-k10">
-              <div class="cover-code">TJKT &middot; 10.2</div>
-              <div class="cover-title">Biner, Python Dasar, &amp; Alat Ukur</div>
-              <div class="cover-footer"><span>Sem 2</span><span>3 Modul</span></div>
+        <a class="repo-row" href="./tjkt-10-s2/" data-grade="k10" data-search="kelas 10 semester 2 biner desimal oktal heksadesimal gerbang logika and or not xor algoritma flowchart python variabel percabangan perulangan telekomunikasi ftth olt odp ont multimeter lan tester fiber optik">
+          <div class="col-slug">
+            <svg class="icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M0 1.75A.75.75 0 0 1 .75 1h4.253c1.227 0 2.317.59 3 1.501A3.743 3.743 0 0 1 11.006 1h4.245a.75.75 0 0 1 .75.75v10.5a.75.75 0 0 1-.75.75h-4.507a2.25 2.25 0 0 0-1.591.659l-.622.621a.75.75 0 0 1-1.06 0l-.622-.621A2.25 2.25 0 0 0 5.258 13H.75a.75.75 0 0 1-.75-.75Zm7.251 10.324.004-5.073-.002-2.253A2.25 2.25 0 0 0 5.003 2.5H1.5v9h3.757a3.75 3.75 0 0 1 1.994.574ZM8.755 4.75l-.004 7.322a3.752 3.752 0 0 1 1.992-.572H14.5v-9h-3.495a2.25 2.25 0 0 0-2.25 2.25Z"/></svg>
+            <span>tjkt-10-s2/</span>
+          </div>
+          <div class="col-info">
+            <div class="row-title">Sistem Bilangan, Dasar Python, &amp; Alat Ukur TJKT</div>
+            <div class="row-desc">Konversi biner/heksadesimal &amp; gerbang logika, algoritma &amp; dasar Python, pengantar FTTH Fiber Optik, serta Multimeter &amp; LAN Tester.</div>
+            <div class="row-topics">
+              <span class="topic">biner-logika</span>
+              <span class="topic">python</span>
+              <span class="topic">ftth</span>
+              <span class="topic">alat-ukur</span>
             </div>
-            <div class="book-info">
-              <div class="book-eyebrow">Semester 2 &middot; Genap</div>
-              <h3>Sistem Bilangan, Algoritma Python, &amp; Telekomunikasi</h3>
-              <p>Konversi bilangan &amp; gerbang logika, dasar pemrograman Python, pengantar FTTH Fiber Optik, serta pengenalan Multimeter, LAN Tester, &amp; alat FO.</p>
-              <div class="book-tags">
-                <span class="book-tag">Biner &amp; Logika</span>
-                <span class="book-tag">Python Dasar</span>
-                <span class="book-tag">FTTH</span>
-                <span class="book-tag">Alat Ukur</span>
-              </div>
-              <div class="book-cta">Baca Buku <span>&rarr;</span></div>
-            </div>
-          </a>
-        </div>
+          </div>
+          <div class="col-meta">sem-2 &middot; 3 mod</div>
+        </a>
       </section>
 
-      <!-- RAK 02: KELAS 11 -->
-      <section class="shelf" data-grade="k11">
-        <div class="shelf-header">
-          <div class="shelf-title-group">
-            <span class="shelf-index">Rak 02</span>
-            <h2 class="shelf-title">Kelas 11 &mdash; Fase F (Jaringan, Server, &amp; Router)</h2>
+      <!-- kelas-11/ -->
+      <section class="dir-section" data-grade="k11">
+        <div class="dir-header">
+          <div class="dir-path">
+            <svg class="icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M1.75 1A1.75 1.75 0 0 0 0 2.75v10.5C0 14.216.784 15 1.75 15h12.5A1.75 1.75 0 0 0 16 13.25v-8.5A1.75 1.75 0 0 0 14.25 3H7.5a.25.25 0 0 1-.2-.1l-.9-1.2C6.07 1.26 5.55 1 5 1H1.75Z"/></svg>
+            <span>kelas-11/</span>
+            <span class="dir-label">&mdash; Fase F (Jaringan Komputer, Server ASJ, &amp; Router AIJ)</span>
           </div>
-          <span class="shelf-meta">Semester 3 &amp; 4 &middot; 2 Buku</span>
+          <span class="dir-count">2 books</span>
         </div>
 
-        <div class="shelf-grid">
-          <a class="book-card" href="./tjkt-11-s3/" data-grade="k11" data-search="kelas 11 semester 3 jaringan komputer topologi kabel utp t568a t568b osi tcp ip ipv4 subnetting cidr vlsm tcp udp port arp icmp dhcp dora dns http https switch mac table static routing packet tracer gns3">
-            <div class="book-cover cover-k11">
-              <div class="cover-code">TJKT &middot; 11.3</div>
-              <div class="cover-title">Dasar Jaringan, Subnetting, &amp; Routing</div>
-              <div class="cover-footer"><span>Sem 3</span><span>4 Modul</span></div>
+        <a class="repo-row" href="./tjkt-11-s3/" data-grade="k11" data-search="kelas 11 semester 3 jaringan komputer topologi kabel utp t568a t568b osi tcp ip ipv4 subnetting cidr vlsm tcp udp port arp icmp dhcp dora dns http https switch mac table static routing packet tracer gns3">
+          <div class="col-slug">
+            <svg class="icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M0 1.75A.75.75 0 0 1 .75 1h4.253c1.227 0 2.317.59 3 1.501A3.743 3.743 0 0 1 11.006 1h4.245a.75.75 0 0 1 .75.75v10.5a.75.75 0 0 1-.75.75h-4.507a2.25 2.25 0 0 0-1.591.659l-.622.621a.75.75 0 0 1-1.06 0l-.622-.621A2.25 2.25 0 0 0 5.258 13H.75a.75.75 0 0 1-.75-.75Zm7.251 10.324.004-5.073-.002-2.253A2.25 2.25 0 0 0 5.003 2.5H1.5v9h3.757a3.75 3.75 0 0 1 1.994.574ZM8.755 4.75l-.004 7.322a3.752 3.752 0 0 1 1.992-.572H14.5v-9h-3.495a2.25 2.25 0 0 0-2.25 2.25Z"/></svg>
+            <span>tjkt-11-s3/</span>
+          </div>
+          <div class="col-info">
+            <div class="row-title">Dasar Jaringan, IPv4 Subnetting/VLSM, &amp; Static Routing</div>
+            <div class="row-desc">Topologi &amp; kabel T568A/B, model OSI/TCP-IP, perhitungan Subnetting &amp; VLSM, protokol DHCP/DNS/TCP/UDP, dan simulasi Packet Tracer.</div>
+            <div class="row-topics">
+              <span class="topic">osi-tcpip</span>
+              <span class="topic">subnetting-vlsm</span>
+              <span class="topic">dhcp-dns</span>
+              <span class="topic">static-routing</span>
             </div>
-            <div class="book-info">
-              <div class="book-eyebrow">Semester 3 &middot; Ganjil</div>
-              <h3>Jaringan Komputer, IPv4 VLSM, &amp; Routing Dasar</h3>
-              <p>Topologi &amp; pengkabelan UTP, model OSI vs TCP/IP, hitung cepat Subnetting &amp; VLSM, protokol inti jaringan, serta simulasi Static Routing.</p>
-              <div class="book-tags">
-                <span class="book-tag">OSI &amp; TCP/IP</span>
-                <span class="book-tag">Subnetting &amp; VLSM</span>
-                <span class="book-tag">DNS &amp; DHCP</span>
-                <span class="book-tag">Static Routing</span>
-              </div>
-              <div class="book-cta">Baca Buku <span>&rarr;</span></div>
-            </div>
-          </a>
+          </div>
+          <div class="col-meta">sem-3 &middot; 4 mod</div>
+        </a>
 
-          <a class="book-card" href="./tjkt-11-s4/" data-grade="k11" data-search="kelas 11 semester 4 sistem operasi linux cli chmod chown systemd ubuntu server asj netplan ip statis ssh ufw firewall nginx virtual host bind9 dns samba dhcp mikrotik aij winbox nat vlan simple queue bandwidth bash scripting cron git github docker compose">
-            <div class="book-cover cover-k11">
-              <div class="cover-code">TJKT &middot; 11.4</div>
-              <div class="cover-title">Linux Server, MikroTik, &amp; Docker</div>
-              <div class="cover-footer"><span>Sem 4</span><span>4 Modul</span></div>
+        <a class="repo-row" href="./tjkt-11-s4/" data-grade="k11" data-search="kelas 11 semester 4 sistem operasi linux cli chmod chown systemd ubuntu server asj netplan ip statis ssh ufw firewall nginx virtual host bind9 dns samba dhcp mikrotik aij winbox nat vlan simple queue bandwidth bash scripting cron git github docker compose">
+          <div class="col-slug">
+            <svg class="icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M0 1.75A.75.75 0 0 1 .75 1h4.253c1.227 0 2.317.59 3 1.501A3.743 3.743 0 0 1 11.006 1h4.245a.75.75 0 0 1 .75.75v10.5a.75.75 0 0 1-.75.75h-4.507a2.25 2.25 0 0 0-1.591.659l-.622.621a.75.75 0 0 1-1.06 0l-.622-.621A2.25 2.25 0 0 0 5.258 13H.75a.75.75 0 0 1-.75-.75Zm7.251 10.324.004-5.073-.002-2.253A2.25 2.25 0 0 0 5.003 2.5H1.5v9h3.757a3.75 3.75 0 0 1 1.994.574ZM8.755 4.75l-.004 7.322a3.752 3.752 0 0 1 1.992-.572H14.5v-9h-3.495a2.25 2.25 0 0 0-2.25 2.25Z"/></svg>
+            <span>tjkt-11-s4/</span>
+          </div>
+          <div class="col-info">
+            <div class="row-title">Linux OS, Administrasi Server (ASJ), MikroTik (AIJ), &amp; Docker</div>
+            <div class="row-desc">Linux CLI &amp; systemd, Server Ubuntu (Netplan, SSH, UFW, Nginx, Bind9, Samba), MikroTik (NAT, VLAN, Firewall, QoS), Bash/Cron, Git, &amp; Docker.</div>
+            <div class="row-topics">
+              <span class="topic">linux-cli</span>
+              <span class="topic">nginx-bind9</span>
+              <span class="topic">mikrotik</span>
+              <span class="topic">bash-docker</span>
             </div>
-            <div class="book-info">
-              <div class="book-eyebrow">Semester 4 &middot; Genap</div>
-              <h3>Administrasi Server (ASJ), MikroTik (AIJ), &amp; Otomasi</h3>
-              <p>Penguasaan Linux CLI, pembangunan Server Ubuntu (Nginx, Bind9, Samba, UFW), Router MikroTik (NAT, VLAN, QoS), hingga Bash, Cron, Git, &amp; Docker.</p>
-              <div class="book-tags">
-                <span class="book-tag">Linux OS &amp; ASJ</span>
-                <span class="book-tag">Nginx &amp; Bind9</span>
-                <span class="book-tag">MikroTik AIJ</span>
-                <span class="book-tag">Bash &amp; Docker</span>
-              </div>
-              <div class="book-cta">Baca Buku <span>&rarr;</span></div>
-            </div>
-          </a>
-        </div>
+          </div>
+          <div class="col-meta">sem-4 &middot; 4 mod</div>
+        </a>
       </section>
 
-      <!-- RAK 03: KELAS 12 -->
-      <section class="shelf" data-grade="k12">
-        <div class="shelf-header">
-          <div class="shelf-title-group">
-            <span class="shelf-index">Rak 03</span>
-            <h2 class="shelf-title">Kelas 12 &mdash; Keamanan, Cloud, PKL, &amp; UKK</h2>
+      <!-- kelas-12/ -->
+      <section class="dir-section" data-grade="k12">
+        <div class="dir-header">
+          <div class="dir-path">
+            <svg class="icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M1.75 1A1.75 1.75 0 0 0 0 2.75v10.5C0 14.216.784 15 1.75 15h12.5A1.75 1.75 0 0 0 16 13.25v-8.5A1.75 1.75 0 0 0 14.25 3H7.5a.25.25 0 0 1-.2-.1l-.9-1.2C6.07 1.26 5.55 1 5 1H1.75Z"/></svg>
+            <span>kelas-12/</span>
+            <span class="dir-label">&mdash; Security, Cloud, PKL, &amp; UKK TJKT</span>
           </div>
-          <span class="shelf-meta">Semester 5 &amp; 6 &middot; 2 Buku</span>
+          <span class="dir-count">2 books</span>
         </div>
 
-        <div class="shelf-grid">
-          <a class="book-card" href="./tjkt-12-s5/" data-grade="k12" data-search="kelas 12 semester 5 keamanan jaringan cia triad nmap https tls ssl certbot reverse proxy nginx vpn wireguard fail2ban routing dinamis ospf mikrotik hotspot walled garden failover dual isp load balancing snmp monitoring uptime kuma cloud computing vps iaas paas saas">
-            <div class="book-cover cover-k12">
-              <div class="cover-code">TJKT &middot; 12.5</div>
-              <div class="cover-title">Keamanan, OSPF, &amp; Cloud VPS</div>
-              <div class="cover-footer"><span>Sem 5</span><span>3 Modul</span></div>
+        <a class="repo-row" href="./tjkt-12-s5/" data-grade="k12" data-search="kelas 12 semester 5 keamanan jaringan cia triad nmap https tls ssl certbot reverse proxy nginx vpn wireguard fail2ban routing dinamis ospf mikrotik hotspot walled garden failover dual isp load balancing snmp monitoring uptime kuma cloud computing vps iaas paas saas">
+          <div class="col-slug">
+            <svg class="icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M0 1.75A.75.75 0 0 1 .75 1h4.253c1.227 0 2.317.59 3 1.501A3.743 3.743 0 0 1 11.006 1h4.245a.75.75 0 0 1 .75.75v10.5a.75.75 0 0 1-.75.75h-4.507a2.25 2.25 0 0 0-1.591.659l-.622.621a.75.75 0 0 1-1.06 0l-.622-.621A2.25 2.25 0 0 0 5.258 13H.75a.75.75 0 0 1-.75-.75Zm7.251 10.324.004-5.073-.002-2.253A2.25 2.25 0 0 0 5.003 2.5H1.5v9h3.757a3.75 3.75 0 0 1 1.994.574ZM8.755 4.75l-.004 7.322a3.752 3.752 0 0 1 1.992-.572H14.5v-9h-3.495a2.25 2.25 0 0 0-2.25 2.25Z"/></svg>
+            <span>tjkt-12-s5/</span>
+          </div>
+          <div class="col-info">
+            <div class="row-title">Keamanan Jaringan, MikroTik Lanjut, Monitoring, &amp; Cloud</div>
+            <div class="row-desc">Server hardening (HTTPS/TLS, Reverse Proxy, WireGuard VPN, Fail2ban), OSPF, Hotspot, Dual-ISP Failover, Uptime Kuma, &amp; Cloud VPS.</div>
+            <div class="row-topics">
+              <span class="topic">tls-wireguard</span>
+              <span class="topic">ospf-hotspot</span>
+              <span class="topic">failover</span>
+              <span class="topic">monitoring-vps</span>
             </div>
-            <div class="book-info">
-              <div class="book-eyebrow">Semester 5 &middot; Ganjil</div>
-              <h3>Server Hardening, MikroTik Lanjut, &amp; Cloud</h3>
-              <p>Pengamanan server (HTTPS/TLS, Reverse Proxy, WireGuard VPN, Fail2ban), OSPF, Hotspot, Dual-ISP Failover, hingga monitoring &amp; Cloud VPS.</p>
-              <div class="book-tags">
-                <span class="book-tag">HTTPS &amp; VPN</span>
-                <span class="book-tag">OSPF &amp; Hotspot</span>
-                <span class="book-tag">Failover</span>
-                <span class="book-tag">Monitoring &amp; Cloud</span>
-              </div>
-              <div class="book-cta">Baca Buku <span>&rarr;</span></div>
-            </div>
-          </a>
+          </div>
+          <div class="col-meta">sem-5 &middot; 3 mod</div>
+        </a>
 
-          <a class="book-card" href="./tjkt-12-s6/" data-grade="k12" data-search="kelas 12 semester 6 pkl praktik kerja lapangan sop industri troubleshooting sistematis ukk uji kompetensi keahlian simulasi ujian mikrotik linux server portofolio github cv teknis sertifikasi mtcna ccna linux wawancara">
-            <div class="book-cover cover-k12">
-              <div class="cover-code">TJKT &middot; 12.6</div>
-              <div class="cover-title">PKL, Simulasi UKK, &amp; Karier IT</div>
-              <div class="cover-footer"><span>Sem 6</span><span>3 Modul</span></div>
+        <a class="repo-row" href="./tjkt-12-s6/" data-grade="k12" data-search="kelas 12 semester 6 pkl praktik kerja lapangan sop industri troubleshooting sistematis ukk uji kompetensi keahlian simulasi ujian mikrotik linux server portofolio github cv teknis sertifikasi mtcna ccna linux wawancara">
+          <div class="col-slug">
+            <svg class="icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M0 1.75A.75.75 0 0 1 .75 1h4.253c1.227 0 2.317.59 3 1.501A3.743 3.743 0 0 1 11.006 1h4.245a.75.75 0 0 1 .75.75v10.5a.75.75 0 0 1-.75.75h-4.507a2.25 2.25 0 0 0-1.591.659l-.622.621a.75.75 0 0 1-1.06 0l-.622-.621A2.25 2.25 0 0 0 5.258 13H.75a.75.75 0 0 1-.75-.75Zm7.251 10.324.004-5.073-.002-2.253A2.25 2.25 0 0 0 5.003 2.5H1.5v9h3.757a3.75 3.75 0 0 1 1.994.574ZM8.755 4.75l-.004 7.322a3.752 3.752 0 0 1 1.992-.572H14.5v-9h-3.495a2.25 2.25 0 0 0-2.25 2.25Z"/></svg>
+            <span>tjkt-12-s6/</span>
+          </div>
+          <div class="col-info">
+            <div class="row-title">Panduan PKL, Persiapan UKK TJKT, &amp; Portofolio Karier</div>
+            <div class="row-desc">SOP industri &amp; troubleshooting lapangan, bedah &amp; simulasi UKK Terpadu (MikroTik + Linux Server), CV teknis, GitHub, &amp; sertifikasi IT.</div>
+            <div class="row-topics">
+              <span class="topic">sop-pkl</span>
+              <span class="topic">simulasi-ukk</span>
+              <span class="topic">github-cv</span>
+              <span class="topic">mtcna-ccna</span>
             </div>
-            <div class="book-info">
-              <div class="book-eyebrow">Semester 6 &middot; Genap</div>
-              <h3>Panduan PKL, Bedah UKK TJKT, &amp; Portofolio</h3>
-              <p>SOP kerja industri &amp; troubleshooting lapangan, bedah paket &amp; simulasi UKK Terpadu (Router + Server), hingga CV teknis, GitHub, &amp; sertifikasi.</p>
-              <div class="book-tags">
-                <span class="book-tag">SOP PKL</span>
-                <span class="book-tag">Simulasi UKK</span>
-                <span class="book-tag">Portofolio GitHub</span>
-                <span class="book-tag">MTCNA / CCNA</span>
-              </div>
-              <div class="book-cta">Baca Buku <span>&rarr;</span></div>
-            </div>
-          </a>
-        </div>
+          </div>
+          <div class="col-meta">sem-6 &middot; 3 mod</div>
+        </a>
       </section>
 
       <div id="emptyState" class="empty-state">
-        <h3>Buku tidak ditemukan di katalog</h3>
-        <p>Tidak ada modul yang cocok dengan kata kunci tersebut. Coba kata kunci lain seperti <strong>linux</strong>, <strong>subnetting</strong>, atau <strong>mikrotik</strong>.</p>
-        <button id="resetFilter" class="reset-btn" type="button">Tampilkan Semua Buku</button>
+        <div>No matching entries found in /smkm-docs/books.</div>
+        <button id="resetFilter" type="button">reset filter</button>
       </div>
-    </div>
-  </main>
+    </main>
+  </div>
 
   <footer>
     <div class="container footer-inner">
-      <div>&copy; SMK Maskumambang &middot; Perpustakaan Modul Pembelajaran Digital</div>
-      <div class="footer-mono">Built with mdBook &middot; Multi-Book Monorepo</div>
+      <span>smkm-docs &middot; SMK Maskumambang</span>
+      <span>static index &middot; mdBook</span>
     </div>
   </footer>
 
@@ -865,19 +615,15 @@
     (function () {
       const root = document.documentElement;
       const themeToggle = document.getElementById("themeToggle");
-      const themeIcon = document.getElementById("themeIcon");
-      const themeLabel = document.getElementById("themeLabel");
 
       function applyTheme(theme) {
         root.setAttribute("data-theme", theme);
-        const isDark = theme === "dark";
-        themeIcon.innerHTML = isDark ? "&#9728;" : "&#9790;";
-        themeLabel.textContent = isDark ? "Terang" : "Gelap";
+        themeToggle.textContent = "theme: " + theme;
       }
 
-      const savedTheme = localStorage.getItem("smkm-theme");
+      const saved = localStorage.getItem("smkm-theme");
       const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-      applyTheme(savedTheme || (prefersDark ? "dark" : "light"));
+      applyTheme(saved || (prefersDark ? "dark" : "light"));
 
       themeToggle.addEventListener("click", () => {
         const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
@@ -885,53 +631,52 @@
         applyTheme(next);
       });
 
-      // Filter & Search
-      const tabBtns = document.querySelectorAll(".tab-btn");
+      const filterBtns = document.querySelectorAll(".filter-btn");
       const searchInput = document.getElementById("searchInput");
-      const shelves = document.querySelectorAll(".shelf");
-      const cards = document.querySelectorAll(".book-card");
+      const sections = document.querySelectorAll(".dir-section");
+      const rows = document.querySelectorAll(".repo-row");
       const emptyState = document.getElementById("emptyState");
       const resetFilter = document.getElementById("resetFilter");
 
       let activeGrade = "all";
 
-      function updateCatalog() {
+      function updateView() {
         const q = searchInput.value.trim().toLowerCase();
-        let visibleCount = 0;
+        let visible = 0;
 
-        cards.forEach((card) => {
-          const gradeMatch = activeGrade === "all" || card.dataset.grade === activeGrade;
-          const haystack = (card.dataset.search + " " + card.textContent).toLowerCase();
-          const searchMatch = !q || haystack.includes(q);
-          const show = gradeMatch && searchMatch;
-          card.classList.toggle("hidden", !show);
-          if (show) visibleCount++;
+        rows.forEach((row) => {
+          const gradeOk = activeGrade === "all" || row.dataset.grade === activeGrade;
+          const text = (row.dataset.search + " " + row.textContent).toLowerCase();
+          const queryOk = !q || text.includes(q);
+          const show = gradeOk && queryOk;
+          row.classList.toggle("hidden", !show);
+          if (show) visible++;
         });
 
-        shelves.forEach((shelf) => {
-          const hasVisible = shelf.querySelector(".book-card:not(.hidden)") !== null;
-          shelf.classList.toggle("hidden", !hasVisible);
+        sections.forEach((sec) => {
+          const anyRow = sec.querySelector(".repo-row:not(.hidden)") !== null;
+          sec.classList.toggle("hidden", !anyRow);
         });
 
-        emptyState.style.display = visibleCount === 0 ? "block" : "none";
+        emptyState.style.display = visible === 0 ? "block" : "none";
       }
 
-      tabBtns.forEach((btn) => {
+      filterBtns.forEach((btn) => {
         btn.addEventListener("click", () => {
-          tabBtns.forEach((b) => b.classList.remove("active"));
+          filterBtns.forEach((b) => b.classList.remove("active"));
           btn.classList.add("active");
           activeGrade = btn.dataset.filter;
-          updateCatalog();
+          updateView();
         });
       });
 
-      searchInput.addEventListener("input", updateCatalog);
+      searchInput.addEventListener("input", updateView);
 
       resetFilter.addEventListener("click", () => {
         searchInput.value = "";
         activeGrade = "all";
-        tabBtns.forEach((b) => b.classList.toggle("active", b.dataset.filter === "all"));
-        updateCatalog();
+        filterBtns.forEach((b) => b.classList.toggle("active", b.dataset.filter === "all"));
+        updateView();
         searchInput.focus();
       });
 
