@@ -1,0 +1,27 @@
+[book]
+title = "TJKT Kelas 12 (Semester 6) — SMK Maskumambang"
+authors = ["SMK Maskumambang"]
+description = "Modul Pembelajaran Kelas 12 TKJ/TJKT Semester 6 (Panduan PKL & Troubleshooting Lapangan, Persiapan UKK TJKT, Portofolio GitHub & Karier IT)."
+language = "id"
+src = "src"
+
+[build]
+build-dir = "book"
+create-missing = false
+
+[output.html]
+default-theme = "light"
+preferred-dark-theme = "navy"
+smart-punctuation = true
+additional-css = ["theme/custom.css"]
+additional-js = ["theme/mermaid-init.js"]
+# git-repository-url = "https://github.com/<username>/smkm-docs"
+
+[output.html.fold]
+enable = true
+level = 0
+
+[output.html.search]
+enable = true
+limit-results = 30
+teaser-word-count = 30

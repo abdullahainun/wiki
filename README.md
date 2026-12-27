@@ -15,7 +15,9 @@ smkm-docs/
     ├── tjkt-10-s1/                   # Buku Kelas 10 TKJ/TJKT (Semester 1 - Ganjil)
     ├── tjkt-10-s2/                   # Buku Kelas 10 TKJ/TJKT (Semester 2 - Genap)
     ├── tjkt-11-s3/                   # Buku Kelas 11 TKJ/TJKT (Semester 3 - Ganjil)
-    └── tjkt-11-s4/                   # Buku Kelas 11 TKJ/TJKT (Semester 4 - Genap)
+    ├── tjkt-11-s4/                   # Buku Kelas 11 TKJ/TJKT (Semester 4 - Genap)
+    ├── tjkt-12-s5/                   # Buku Kelas 12 TKJ/TJKT (Semester 5 - Ganjil)
+    └── tjkt-12-s6/                   # Buku Kelas 12 TKJ/TJKT (Semester 6 - Genap)
 ```
 
 ## Menjalankan Secara Lokal
