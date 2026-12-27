@@ -44,6 +44,13 @@ Jika muncul `HTTP/1.1 200 OK`, maka Nginx sudah berjalan dengan baik!
 
 Dengan **Virtual Host**, satu server dengan satu alamat IP (`192.168.56.10`) dapat melayani banyak situs berbeda, misalnya `smkm.local` dan `portal.smkm.local`.
 
+```mermaid
+flowchart LR
+    BR["Browser Klien"] -->|"HTTP Port 80 (192.168.56.10)"| NGX["Nginx Server"]
+    NGX -->|"Host: smkm.local"| R1["/var/www/smkm.local/html"]
+    NGX -->|"Host: portal.smkm.local"| R2["/var/www/portal.smkm.local/html"]
+```
+
 ### Langkah 1: Siapkan Direktori & Halaman Website
 ```bash
 sudo mkdir -p /var/www/smkm.local/html

@@ -10,6 +10,21 @@ Manusia jauh lebih mudah mengingat nama domain seperti `smkm.local` daripada der
 
 Di Linux, layanan DNS Server yang paling standar dan banyak diujikan pada UKK TKJ/TJKT adalah **BIND9 (*Berkeley Internet Name Domain*)**.
 
+```mermaid
+sequenceDiagram
+    participant C as Client (Browser)
+    participant D as Bind9 (192.168.56.10)
+    participant F as DNS Forwarder (8.8.8.8)
+
+    C->>D: Berapa IP untuk smkm.local?
+    D-->>C: 192.168.56.10 (dari zona lokal)
+
+    C->>D: Berapa IP untuk google.com?
+    D->>F: Teruskan query google.com
+    F-->>D: 142.250.x.x
+    D-->>C: 142.250.x.x
+```
+
 ## Instalasi Bind9 & Izinkan di Firewall
 
 ```bash

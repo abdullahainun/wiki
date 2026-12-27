@@ -8,16 +8,29 @@ Pada Modul 2, kita menggunakan **Virtual Machine (VirtualBox)** untuk menjalanka
 
 **Container (Docker)** mengambil pendekatan yang jauh lebih ringan: seluruh container **berbagi kernel Linux yang sama** dengan komputer host, namun tetap terisolasi satu sama lain (punya filesystem, proses, dan jaringan sendiri).
 
-```text
-   Virtual Machine (Berat)                 Container / Docker (Ringan)
-+-----------+  +-----------+             +-----------+  +-----------+
-|   App A   |  |   App B   |             |   App A   |  |   App B   |
-|  Guest OS |  |  Guest OS |             |  Libs/Bin |  |  Libs/Bin |
-+-----------+  +-----------+             +-----------+--+-----------+
-|   Hypervisor (VirtualBox)|             |      Docker Engine       |
-+--------------------------+             +--------------------------+
-|         Host OS          |             |     Host OS (Kernel)     |
-+--------------------------+             +--------------------------+
+```mermaid
+flowchart TB
+    subgraph VM["Virtual Machine (Berat)"]
+        direction TB
+        VA["App A + Guest OS"]
+        VB["App B + Guest OS"]
+        HYP["Hypervisor (VirtualBox / VMware)"]
+        HOS1["Host OS & Hardware"]
+        VA --> HYP
+        VB --> HYP
+        HYP --> HOS1
+    end
+
+    subgraph DK["Container / Docker (Ringan)"]
+        direction TB
+        CA["App A + Libs"]
+        CB["App B + Libs"]
+        ENG["Docker Engine"]
+        HOS2["Host OS (Kernel Bersama) & Hardware"]
+        CA --> ENG
+        CB --> ENG
+        ENG --> HOS2
+    end
 ```
 
 | Aspek | Virtual Machine (VM) | Container (Docker) |

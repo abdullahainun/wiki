@@ -6,8 +6,13 @@
 
 Agar komputer di jaringan lokal (IP Private `192.168.10.0/24`) dapat mengakses internet, router harus melakukan 5 tugas utama secara berurutan:
 
-```text
-[ Client 192.168.10.50 ] ──▶ [ ether2: 192.168.10.1 ] ──(NAT Masquerade)──▶ [ ether1: IP WAN ] ──▶ [ Internet ]
+```mermaid
+flowchart LR
+    C["Client LAN (192.168.10.50)"] -->|"Gateway"| E2["ether2 (192.168.10.1)"]
+    subgraph R["MikroTik Router"]
+        E2 -->|"NAT Masquerade (srcnat)"| E1["ether1 (IP WAN)"]
+    end
+    E1 --> I(("Internet"))
 ```
 
 1. **WAN (`ether1`)** mendapat IP & *default route* dari ISP (via DHCP Client atau IP Statis).

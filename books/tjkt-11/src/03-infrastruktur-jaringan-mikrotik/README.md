@@ -17,19 +17,16 @@ Setelah menyelesaikan modul ini, siswa diharapkan mampu:
 
 ## Topologi Lab Praktikum
 
-```text
-   [ Internet / ISP ]
-           │
-      ether1 (WAN — DHCP Client)
-           │
-+--------------------------------------+
-|       MikroTik Router (R1-SMKM)      |
-+--------------------------------------+
-      │                         │
- ether2 (LAN Siswa)        ether3 (LAN Server/Guru)
- 192.168.10.1/24           192.168.20.1/24
-      │                         │
- [ PC Client / Lab ]       [ Ubuntu Server (Modul 2) ]
+```mermaid
+flowchart TB
+    ISP(("Internet / ISP"))
+    R1["MikroTik Router (R1-SMKM)"]
+    LAN1["PC Client / Lab Siswa (192.168.10.0/24)"]
+    LAN2["Ubuntu Server Modul 2 (192.168.20.0/24)"]
+
+    ISP <-->|"ether1 (WAN - DHCP Client)"| R1
+    R1 <-->|"ether2 (192.168.10.1/24)"| LAN1
+    R1 <-->|"ether3 (192.168.20.1/24)"| LAN2
 ```
 
 ## Peta Materi

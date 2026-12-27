@@ -13,6 +13,8 @@ create-missing = false
 default-theme = "light"
 preferred-dark-theme = "navy"
 smart-punctuation = true
+additional-css = ["theme/custom.css"]
+additional-js = ["theme/mermaid-init.js"]
 # git-repository-url = "https://github.com/<username>/smkm-docs"
 
 [output.html.fold]

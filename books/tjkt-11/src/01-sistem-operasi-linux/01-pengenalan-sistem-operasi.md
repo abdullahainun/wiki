@@ -16,20 +16,20 @@ Bayangkan komputer sebagai sebuah **restoran**:
 
 Tanpa sistem operasi, setiap aplikasi harus menulis kode sendiri hanya untuk membaca tombol keyboard atau menampilkan satu huruf di layar.
 
-```text
-+---------------------------------------------------+
-|                 Pengguna (User)                   |
-+---------------------------------------------------+
-|   Aplikasi (Browser, VS Code, LibreOffice, Game)  |
-+---------------------------------------------------+
-|               Sistem Operasi (OS)                 |
-|  +----------------------+----------------------+  |
-|  |      User Space      |        Kernel        |  |
-|  | (Shell, GUI, Daemon) | (CPU, RAM, FS, I/O)  |  |
-|  +----------------------+----------------------+  |
-+---------------------------------------------------+
-|      Hardware (CPU, RAM, SSD/HDD, GPU, NIC)       |
-+---------------------------------------------------+
+```mermaid
+flowchart TB
+    U["Pengguna (User)"]
+    A["Aplikasi (Browser, VS Code, LibreOffice)"]
+    subgraph OS["Sistem Operasi (OS)"]
+        direction LR
+        US["User Space (Shell, GUI, Daemon)"]
+        K["Kernel (CPU, RAM, Filesystem, Driver)"]
+        US <-->|"System Call"| K
+    end
+    H["Hardware (CPU, RAM, SSD/HDD, GPU, NIC)"]
+
+    U --> A --> US
+    K <--> H
 ```
 
 ## Fungsi Utama Sistem Operasi
@@ -65,17 +65,13 @@ Sistem operasi modern membagi lingkungan eksekusi menjadi dua zona untuk menjaga
 
 Saat tombol power ditekan, urutan berikut terjadi dalam hitungan detik:
 
-```text
-Power ON ──▶ BIOS / UEFI (cek hardware / POST)
-                 │
-                 ▼
-            Bootloader (mis. GRUB di Linux)
-                 │
-                 ▼
-            Kernel OS dimuat ke RAM
-                 │
-                 ▼
-            Init / Systemd (menjalankan service & login screen)
+```mermaid
+flowchart LR
+    P["Power ON"] --> B["BIOS / UEFI (POST)"]
+    B --> G["Bootloader (GRUB)"]
+    G --> K["Kernel Linux ke RAM"]
+    K --> S["Init / systemd (PID 1)"]
+    S --> L["Layar Login / Shell"]
 ```
 
 1. **BIOS / UEFI**: Firmware di motherboard mengecek kondisi dasar hardware (*POST — Power-On Self-Test*) lalu mencari media penyimpanan yang bisa di-boot.

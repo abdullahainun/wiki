@@ -32,11 +32,12 @@ Linux dirilis di bawah lisensi **GPL (*GNU General Public License*)**. Artinya, 
 
 Banyak pemula mengira "Ubuntu" dan "Linux" adalah dua hal yang terpisah. Padahal:
 
-```text
-Distro Linux = Kernel Linux
-             + Utilitas GNU (bash, ls, cp, dll.)
-             + Package Manager (apt, dnf, pacman)
-             + Aplikasi & Desktop Environment (GNOME, KDE, XFCE, atau CLI saja)
+```mermaid
+flowchart LR
+    K["Kernel Linux"] --> D["Distro Linux (Ubuntu, Debian, Fedora, Arch)"]
+    G["Utilitas GNU (bash, ls, cp)"] --> D
+    PM["Package Manager (apt, dnf, pacman)"] --> D
+    UI["Desktop / CLI (GNOME, KDE, Server)"] --> D
 ```
 
 Karena semua komponennya bisa dirakit sesuai kebutuhan, muncullah berbagai **Distro (Distribusi) Linux**:

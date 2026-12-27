@@ -1,0 +1,19 @@
+.mermaid-wrapper {
+  margin: 1.5rem 0;
+  padding: 1.25rem 1rem;
+  border-radius: 10px;
+  border: 1px solid var(--table-border-color, rgba(128, 128, 128, 0.25));
+  background: var(--quote-bg, rgba(128, 128, 128, 0.04));
+  overflow-x: auto;
+  text-align: center;
+}
+
+.mermaid-wrapper .mermaid {
+  display: inline-block;
+  min-width: 100%;
+}
+
+.mermaid-wrapper svg {
+  max-width: 100%;
+  height: auto;
+}

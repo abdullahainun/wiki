@@ -8,16 +8,15 @@ Firewall di MikroTik memeriksa paket secara **berurutan dari atas ke bawah** (*t
 
 Hal terpenting sebelum menulis aturan firewall adalah memahami **Chain** (arah tujuan paket):
 
-```text
-                        ┌─────────────────────────┐
-                        │     Router MikroTik     │
-   Paket menuju router  │                         │  Paket berasal dari router
-  ────────(INPUT)──────▶│   Winbox, SSH, Ping     │────────(OUTPUT)────────▶
-                        │   ke IP Router sendiri  │
-                        └─────────────────────────┘
+```mermaid
+flowchart LR
+    EXT["Klien / Jaringan Asal"]
+    RTR["Router MikroTik (Winbox, SSH, DNS, Ping)"]
+    DST["Tujuan Lain (Internet / VLAN Lain)"]
 
-   Paket HANYA MELEWATI router (dari Klien ──▶ Internet, atau VLAN 20 ──▶ VLAN 10)
-  ──────────────────────────────(FORWARD)──────────────────────────────────▶
+    EXT -->|"Chain: INPUT (menuju router)"| RTR
+    RTR -->|"Chain: OUTPUT (berasal dari router)"| DST
+    EXT -->|"Chain: FORWARD (melewati router)"| DST
 ```
 
 | Chain | Arah Paket | Contoh Kasus |

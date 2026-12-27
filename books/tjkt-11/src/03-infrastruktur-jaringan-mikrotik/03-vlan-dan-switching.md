@@ -11,22 +11,16 @@ Bayangkan satu gedung sekolah memiliki 200 perangkat (PC Lab Siswa, Laptop Guru,
 
 **VLAN (*Virtual Local Area Network*)** memecah **satu jaringan fisik** menjadi beberapa **jaringan logis (virtual)** yang terisolasi di Layer 2 menggunakan standar **IEEE 802.1Q (VLAN Tagging)**.
 
-```text
-+-------------------------------+
-|    MikroTik Router (R1-SMKM)  |
-|  ether2 (Trunk: VLAN 10 & 20) |
-+---------------+---------------+
-                │  1 Kabel Fisik (Tagged / Trunk)
-                ▼
-+-------------------------------+
-|    Managed Switch / Bridge    |
-+-------+---------------+-------+
-        │               │
-  Port Access       Port Access
-   (VLAN 10)         (VLAN 20)
-        │               │
-  [ Ruang Guru ]    [ Lab Siswa ]
- 192.168.100.0/24  192.168.200.0/24
+```mermaid
+flowchart TB
+    R["MikroTik Router (R1-SMKM) — ether2"]
+    SW["Managed Switch / Bridge"]
+    G["Ruang Guru (VLAN 10 — 192.168.100.0/24)"]
+    S["Lab Siswa (VLAN 20 — 192.168.200.0/24)"]
+
+    R <-->|"1 Kabel Trunk (Tagged: VLAN 10 & 20)"| SW
+    SW <-->|"Access Port (Untagged VLAN 10)"| G
+    SW <-->|"Access Port (Untagged VLAN 20)"| S
 ```
 
 ## Trunk Port vs Access Port

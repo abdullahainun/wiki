@@ -39,10 +39,14 @@ Bayangkan lab sekolah memiliki koneksi internet total **20 Mbps** yang dipakai o
 
 Misalkan total bandwidth sekolah adalah **20 Mbps (Upload 10M / Download 20M)** dan ingin dibagi antara **Ruang Guru** dan **Lab Siswa** dengan jaminan minimum (*CIR*) sekaligus bisa saling meminjam sisa bandwidth (*MIR*):
 
-```text
-Total Internet Sekolah (Parent: max 10M/20M)
- ├── Ruang Guru  (Child 1: limit-at 5M/10M, max-limit 10M/20M, priority 1)
- └── Lab Siswa   (Child 2: limit-at 5M/10M, max-limit 10M/15M, priority 8)
+```mermaid
+flowchart TD
+    P["TOTAL-BANDWIDTH (Parent: max 10M/20M)"]
+    C1["RUANG-GURU (Child 1: CIR 5M/10M, MIR 10M/20M, Priority 1)"]
+    C2["LAB-SISWA (Child 2: CIR 5M/10M, MIR 10M/15M, Priority 8)"]
+
+    P --> C1
+    P --> C2
 ```
 
 Cara kerjanya:

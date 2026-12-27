@@ -24,9 +24,12 @@ git config --global init.defaultBranch main
 
 ## Alur Kerja Dasar Git (3 Area Utama)
 
-```text
-[ Working Directory ] ──(git add)──▶ [ Staging Area ] ──(git commit)──▶ [ Local Repo ] ──(git push)──▶ [ GitHub ]
-  (Edit file biasa)                   (Siap disimpan)                     (Riwayat tetap)                (Remote)
+```mermaid
+flowchart LR
+    WD["Working Directory (Edit File)"] -->|"git add"| ST["Staging Area (Siap Disimpan)"]
+    ST -->|"git commit"| LR["Local Repository (Riwayat Commit)"]
+    LR -->|"git push"| GH["GitHub (Remote Repository)"]
+    GH -.->|"git pull"| WD
 ```
 
 ### Perintah Dasar Git Sehari-hari

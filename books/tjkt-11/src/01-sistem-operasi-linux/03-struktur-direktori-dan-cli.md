@@ -6,20 +6,20 @@
 
 Berbeda dengan Windows yang membagi penyimpanan per huruf drive (`C:\`, `D:\`), Linux mengikuti standar **FHS (*Filesystem Hierarchy Standard*)**. Seluruh file, folder, flashdisk, hingga perangkat keras diletakkan dalam satu pohon tunggal yang berakar di **`/` (root)**.
 
-```text
-/
-├── bin -> /usr/bin   (perintah dasar: ls, cp, mv, cat)
-├── boot              (kernel Linux & bootloader GRUB)
-├── dev               (file perangkat keras: disk, USB, terminal)
-├── etc               (file konfigurasi sistem & aplikasi)
-├── home              (folder pribadi user biasa)
-│   └── siswa
-├── root              (folder pribadi superuser/root)
-├── tmp               (file sementara, bersih saat restart)
-├── usr               (program, library, dokumentasi user)
-└── var               (data berubah-ubah: log, database, web)
-    ├── log
-    └── www
+```mermaid
+flowchart TD
+    ROOT["/ (Root Directory)"]
+    ROOT --> BIN["/bin & /usr/bin (Perintah Dasar)"]
+    ROOT --> BOOT["/boot (Kernel & GRUB)"]
+    ROOT --> DEV["/dev (Perangkat Keras)"]
+    ROOT --> ETC["/etc (Konfigurasi Sistem)"]
+    ROOT --> HOME["/home (Folder User Biasa)"]
+    ROOT --> RHOME["/root (Folder Superuser)"]
+    ROOT --> TMP["/tmp (File Sementara)"]
+    ROOT --> VAR["/var (Data Dinamis)"]
+    HOME --> SISWA["/home/siswa"]
+    VAR --> LOG["/var/log (Log Sistem)"]
+    VAR --> WWW["/var/www (File Web Server)"]
 ```
 
 | Direktori | Fungsi Utama | Contoh Isi |

@@ -17,14 +17,23 @@ Setelah menyelesaikan modul ini, siswa diharapkan mampu:
 
 Seluruh praktikum pada Modul 2 menggunakan topologi sederhana berbasis Virtual Machine (VirtualBox / VMware):
 
-```text
-+-----------------------------------+        +-----------------------------------+
-|      Ubuntu Server (VM 1)         |        |     Client Windows / Linux        |
-|  Hostname : srv-smkm              |        |  IP : 192.168.56.20/24 (atau DHCP)|
-|  Adapter 1: NAT (Internet)        |<------>|  DNS: 192.168.56.10               |
-|  Adapter 2: Host-Only / Internal  |  LAN   |  Browser / Terminal / Explorer    |
-|  IP Statis: 192.168.56.10/24      |        |                                   |
-+-----------------------------------+        +-----------------------------------+
+```mermaid
+flowchart LR
+    INET(("Internet"))
+    subgraph VM1["Ubuntu Server (VM 1 — srv-smkm)"]
+        direction TB
+        A1["Adapter 1: NAT (DHCP Internet)"]
+        A2["Adapter 2: LAN 192.168.56.10/24"]
+        SVC["Layanan: SSH, Nginx, Bind9, Samba, DHCP"]
+    end
+    subgraph CLIENT["Client (Windows / Linux)"]
+        C1["IP: 192.168.56.20/24 (atau DHCP)"]
+        C2["DNS: 192.168.56.10"]
+        APP["Browser / Terminal / File Explorer"]
+    end
+
+    INET <--> A1
+    A2 <-->|"Jaringan Lab (Host-Only / Internal)"| C1
 ```
 
 > **Catatan**: Sesuaikan nama interface (misal `enp0s8` atau `ens37`) dan subnet IP dengan pengaturan jaringan di lab sekolah masing-masing.
