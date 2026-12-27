@@ -1,33 +1,44 @@
 # smkm-docs
 
-Repositori materi pembelajaran dan panduan praktikum **SMK Maskumambang**, dibangun menggunakan [mdBook](https://rust-lang.github.io/mdBook/).
-
-## Menjalankan Secara Lokal
-
-Pastikan `mdbook` sudah terpasang, lalu jalankan:
-
-```bash
-# Preview lokal dengan live-reload (default: http://localhost:3000)
-mdbook serve --open
-
-# Build HTML statis ke folder book/
-mdbook build
-```
+Portal dan repositori materi pembelajaran serta panduan praktikum **SMK Maskumambang**, menggunakan arsitektur **Monorepo Multi-Book** berbasis [mdBook](https://rust-lang.github.io/mdBook/).
 
 ## Struktur Repositori
 
 ```text
 smkm-docs/
-├── book.toml                          # Konfigurasi mdBook
-├── src/
-│   ├── SUMMARY.md                     # Daftar isi & struktur bab
-│   ├── introduction.md                # Halaman pembuka
-│   └── 01-sistem-operasi-linux/       # Modul 01: Sistem Operasi & Linux OS
-└── book/                              # Output HTML (tidak di-commit ke Git)
+├── index.html                        # Halaman portal utama (pilih jurusan/mapel)
+├── scripts/
+│   └── build.sh                      # Script build semua book ke folder _site/
+├── .github/workflows/
+│   └── deploy.yml                    # Auto-deploy ke GitHub Pages saat push ke main
+└── books/
+    └── tjkt-11/                      # Buku Kelas 11 TKJ/TJKT (Semester Genap)
+        ├── book.toml
+        └── src/
 ```
 
-## Menambah Materi Baru
+## Menjalankan Secara Lokal
 
-1. Buat folder/file Markdown baru di dalam `src/`.
-2. Daftarkan halamannya di `src/SUMMARY.md`.
-3. Cek hasilnya dengan `mdbook serve`.
+### Preview 1 Buku Spesifik (Live Reload)
+```bash
+mdbook serve books/tjkt-11 --open
+```
+
+### Build Seluruh Portal & Semua Buku Sekaligus
+```bash
+bash scripts/build.sh
+# Hasil build gabungan ada di _site/ (bisa dipreview dengan: python3 -m http.server -d _site 8000)
+```
+
+## Menambah Buku / Mapel Baru
+
+1. Buat folder baru di dalam `books/` (misal `books/pplg-11/`), lalu inisialisasi dengan `mdbook init books/pplg-11`.
+2. Tambahkan kartu link baru di `index.html` yang mengarah ke `./pplg-11/`.
+3. Jalankan `bash scripts/build.sh` untuk memverifikasi seluruh portal, lalu commit dan push ke GitHub.
+
+## Deploy ke GitHub Pages
+
+Repositori ini sudah dilengkapi workflow `.github/workflows/deploy.yml`. Setelah push ke GitHub:
+1. Buka **Settings → Pages** pada repositori GitHub.
+2. Pada **Build and deployment → Source**, pilih **GitHub Actions**.
+3. Setiap kali ada *push* ke branch `main`, seluruh portal dan buku akan otomatis dibangun dan dipublikasikan.

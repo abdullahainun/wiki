@@ -1,5 +1,6 @@
-# Hasil build mdBook
-/book/
+# Hasil build mdBook (lokal & gabungan)
+/_site/
+**/book/
 
 # OS & editor files
 .DS_Store
