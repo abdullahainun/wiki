@@ -31,3 +31,13 @@
   - [Firewall Filter & Keamanan Jaringan](./03-infrastruktur-jaringan-mikrotik/04-firewall-filter-dan-keamanan.md)
   - [Manajemen Bandwidth (Simple Queue)](./03-infrastruktur-jaringan-mikrotik/05-manajemen-bandwidth.md)
   - [Mini Proyek Terpadu AIJ](./03-infrastruktur-jaringan-mikrotik/06-mini-proyek-aij.md)
+
+# Modul 4: Otomasi & Bekal Industri (PKL)
+
+- [Ringkasan Modul](./04-otomasi-dan-bekal-industri/README.md)
+  - [Dasar Bash Scripting](./04-otomasi-dan-bekal-industri/01-dasar-bash-scripting.md)
+  - [Otomasi Jadwal dengan Cron](./04-otomasi-dan-bekal-industri/02-penjadwalan-tugas-cron.md)
+  - [Git & GitHub untuk SysAdmin](./04-otomasi-dan-bekal-industri/03-git-dasar-untuk-sysadmin.md)
+  - [Pengenalan Container & Docker](./04-otomasi-dan-bekal-industri/04-pengenalan-docker-dan-container.md)
+  - [Multi-Layanan dengan Docker Compose](./04-otomasi-dan-bekal-industri/05-docker-compose-layanan-server.md)
+  - [Mini Proyek Terpadu Bekal PKL](./04-otomasi-dan-bekal-industri/06-mini-proyek-bekal-pkl.md)
