@@ -36,7 +36,12 @@
     window.mermaid.initialize({
       startOnLoad: false,
       theme: theme,
+      look: "handDrawn",
+      handDrawnSeed: 42,
       securityLevel: "loose",
+      themeVariables: {
+        fontFamily: '"Patrick Hand", "Comic Neue", cursive, sans-serif',
+      },
       flowchart: {
         useMaxWidth: true,
         htmlLabels: true,
