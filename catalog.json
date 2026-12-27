@@ -66,8 +66,38 @@
     {
       "id": "ref-pdf",
       "path": "ref-pdf/",
-      "label": "Referensi Buku PDF Asli (Lokal & Open-Source Resmi)",
+      "label": "Referensi Buku PDF Lokal (Onno W. Purbo 2026 & Cheatsheet)",
       "entries": [
+        {
+          "slug": "linux-pemula.pdf",
+          "href": "./pdfs/onno-server-linux-pemula-2026.pdf",
+          "type": "pdf",
+          "external": false,
+          "info": "3.4 MB · ID",
+          "title": "Server Linux untuk Pemula — Onno W. Purbo (2026)",
+          "topics": "Referensi pendamping Kelas 10–11 · Pengenalan Linux Server, instalasi, CLI dasar, & layanan awal",
+          "keywords": "pdf onno w purbo server linux pemula 2026 ubuntu debian dasar"
+        },
+        {
+          "slug": "linux-menengah.pdf",
+          "href": "./pdfs/onno-admin-server-linux-menengah-2026.pdf",
+          "type": "pdf",
+          "external": false,
+          "info": "4.0 MB · ID",
+          "title": "Administrasi Server Linux Tingkat Menengah — Onno W. Purbo (2026)",
+          "topics": "Referensi pendamping Kelas 11 ASJ · Manajemen jaringan, DNS, Web Server, File Server, & layanan produksi",
+          "keywords": "pdf onno w purbo administrasi server linux tingkat menengah 2026 asj dns web"
+        },
+        {
+          "slug": "linux-devsecops.pdf",
+          "href": "./pdfs/onno-linux-server-profesional-devsecops-2026.pdf",
+          "type": "pdf",
+          "external": false,
+          "info": "3.9 MB · ID",
+          "title": "Linux Server Profesional dan DevSecOps — Onno W. Purbo (2026)",
+          "topics": "Referensi pendamping Kelas 12 · Hardening, keamanan server, otomasi, container, & praktik DevSecOps",
+          "keywords": "pdf onno w purbo linux server profesional devsecops 2026 security hardening docker cloud"
+        },
         {
           "slug": "cheatsheet-tjkt.pdf",
           "href": "./pdfs/cheatsheet-tjkt-smkm.pdf",
@@ -77,56 +107,6 @@
           "title": "Cheatsheet Cepat TJKT SMK Maskumambang (1 Halaman Siap Cetak)",
           "topics": "Tabel Subnetting /24–/30 · Perintah Ubuntu Server · Perintah MikroTik · Alur Troubleshooting OSI",
           "keywords": "pdf lokal cheatsheet subnetting linux mikrotik troubleshooting smkm"
-        },
-        {
-          "slug": "pro-git-2e.pdf",
-          "href": "https://github.com/progit/progit2/releases/latest/download/progit.pdf",
-          "type": "pdf",
-          "external": true,
-          "info": "open · EN",
-          "title": "Pro Git (2nd Edition) — Scott Chacon & Ben Straub",
-          "topics": "Referensi resmi Git terlengkap (CC BY-NC-SA 3.0) · Branching, Merge, Remote, Internals",
-          "keywords": "pdf buku git github pro git version control open source"
-        },
-        {
-          "slug": "think-python-2e.pdf",
-          "href": "https://greenteapress.com/thinkpython2/thinkpython2.pdf",
-          "type": "pdf",
-          "external": true,
-          "info": "open · EN",
-          "title": "Think Python (2nd Edition) — Allen B. Downey",
-          "topics": "Buku klasik algoritma & dasar pemrograman Python (Green Tea Press, Gratis & Legal)",
-          "keywords": "pdf buku python algoritma pemrograman think python kelas 10"
-        },
-        {
-          "slug": "bash-beginners.pdf",
-          "href": "https://tldp.org/LDP/Bash-Beginners-Guide/Bash-Beginners-Guide.pdf",
-          "type": "pdf",
-          "external": true,
-          "info": "open · EN",
-          "title": "Bash Guide for Beginners — Machtelt Garrels (TLDP)",
-          "topics": "Panduan lengkap Linux Shell, Regex, grep/sed/awk, percabangan, & otomasi script",
-          "keywords": "pdf buku bash linux shell scripting tldp otomasi"
-        },
-        {
-          "slug": "linux-cli-book",
-          "href": "https://linuxcommand.org/tlcl.php",
-          "type": "pdf",
-          "external": true,
-          "info": "open · EN",
-          "title": "The Linux Command Line (5th Internet Edition) — William Shotts",
-          "topics": "Halaman resmi unduh PDF buku Linux CLI paling populer (CC BY-NC-ND 3.0)",
-          "keywords": "pdf buku linux command line cli terminal william shotts"
-        },
-        {
-          "slug": "sibi-kemendikbud",
-          "href": "https://buku.kemdikbud.go.id/katalog/buku-teks-kurikulum-merdeka",
-          "type": "pdf",
-          "external": true,
-          "info": "resmi · ID",
-          "title": "Katalog Buku Teks PDF Kurikulum Merdeka — SIBI Kemendikbudristek",
-          "topics": "Repositori resmi buku PDF gratis SMK Fase E & F (Informatika, Dasar TJKT, Mapel Umum)",
-          "keywords": "pdf buku kemendikbud sibi kurikulum merdeka smk fase e f resmi indonesia"
         }
       ]
     }
