@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>EPUB Reader — /smkm-docs/</title>
+  <title>EPUB Reader — /wiki.ainun.dev/</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -230,7 +230,7 @@
 <body>
   <header class="topbar">
     <div class="topbar-left">
-      <a href="./">&larr; /smkm-docs/</a>
+      <a href="./">&larr; /wiki.ainun.dev/</a>
       <button id="tocToggle" type="button">[toc]</button>
       <span id="bookTitle" class="book-label">loading...</span>
     </div>
@@ -353,7 +353,7 @@
       book.loaded.metadata.then((meta) => {
         const title = meta.title || file.split("/").pop();
         bookTitleEl.textContent = title;
-        document.title = title + " — /smkm-docs/";
+        document.title = title + " — /wiki.ainun.dev/";
       });
 
       book.loaded.navigation.then((nav) => {
