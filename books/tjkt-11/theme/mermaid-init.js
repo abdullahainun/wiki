@@ -40,7 +40,7 @@
       handDrawnSeed: 42,
       securityLevel: "loose",
       themeVariables: {
-        fontFamily: '"Patrick Hand", "Comic Neue", cursive, sans-serif',
+        fontFamily: '"Excalifont", "Shantell Sans", cursive, sans-serif',
       },
       flowchart: {
         useMaxWidth: true,
@@ -65,7 +65,13 @@
     script.src = "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js";
     script.onload = function () {
       let lastDark = isDarkTheme();
-      renderAll(containers);
+      const startRender = () => renderAll(containers);
+
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(startRender);
+      } else {
+        startRender();
+      }
 
       const observer = new MutationObserver(() => {
         const nowDark = isDarkTheme();
