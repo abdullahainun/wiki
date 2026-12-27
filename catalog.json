@@ -134,6 +134,26 @@
           "title": "Protocol Explorer — Simulator Network Protocol Interaktif",
           "topics": "Simulasi visual cara kerja protokol jaringan secara interaktif (TCP/UDP, HTTP, DNS, ARP, & alur paket)",
           "keywords": "tool simulator network protocol explorer tcp udp http dns arp osi interaktif praktikum"
+        },
+        {
+          "slug": "os-visualized",
+          "href": "https://os-visualized.vercel.app",
+          "type": "tool",
+          "external": true,
+          "info": "web · sim",
+          "title": "OS Visualized — Visualisasi Konsep Sistem Operasi",
+          "topics": "Simulasi interaktif cara kerja Sistem Operasi (proses, CPU scheduling, manajemen memori, & struktur OS)",
+          "keywords": "tool simulator sistem operasi os visualized cpu scheduling memori proses linux"
+        },
+        {
+          "slug": "mikrotiklab",
+          "href": "https://mikrotiklab.net/",
+          "type": "tool",
+          "external": true,
+          "info": "web · lab",
+          "title": "MikroTikLab — Lab & Simulator MikroTik RouterOS",
+          "topics": "Lingkungan latihan & referensi konfigurasi MikroTik RouterOS untuk praktikum AIJ, MTCNA, & persiapan UKK",
+          "keywords": "tool lab simulator mikrotik routeros mikrotiklab aij mtcna ukk routing firewall"
         }
       ]
     }
