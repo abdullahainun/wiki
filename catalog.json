@@ -107,6 +107,16 @@
           "title": "Cheatsheet Cepat TJKT SMK Maskumambang (1 Halaman Siap Cetak)",
           "topics": "Tabel Subnetting /24–/30 · Perintah Ubuntu Server · Perintah MikroTik · Alur Troubleshooting OSI",
           "keywords": "pdf lokal cheatsheet subnetting linux mikrotik troubleshooting smkm"
+        },
+        {
+          "slug": "panduan-tjkt.epub",
+          "href": "./reader.html?file=./epubs/panduan-singkat-tjkt.epub",
+          "type": "epub",
+          "external": false,
+          "info": "reader · ID",
+          "title": "Buku Saku Praktikum TJKT (Contoh EPUB Reader di Browser)",
+          "topics": "Ringkasan K3LH Lab · Perintah Dasar Linux & MikroTik · Checklist Persiapan UKK (dapat dibaca langsung di browser)",
+          "keywords": "epub buku saku reader browser tjkt linux mikrotik ukk"
         }
       ]
     }

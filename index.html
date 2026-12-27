@@ -19,6 +19,7 @@
       --rule-light: #e4e4e7;
       --link: #0047ab;
       --type-pdf: #9a3412;
+      --type-epub: #4338ca;
       --type-book: #166534;
 
       --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -36,6 +37,7 @@
       --rule-light: #1e1e22;
       --link: #60a5fa;
       --type-pdf: #fb923c;
+      --type-epub: #a78bfa;
       --type-book: #4ade80;
     }
 
@@ -313,6 +315,10 @@
       color: var(--type-pdf);
     }
 
+    td.col-type.t-epub {
+      color: var(--type-epub);
+    }
+
     td.col-info {
       font-family: var(--mono);
       font-size: 0.76rem;
@@ -485,7 +491,7 @@
       function buildCatalog(data) {
         introText.textContent = `${data.title} — ${data.subtitle}`;
 
-        let books = 0, pdfs = 0, drafts = 0;
+        let books = 0, pdfs = 0, epubs = 0, drafts = 0;
         const rowsHtml = [];
 
         data.groups.forEach((group) => {
@@ -502,6 +508,7 @@
           group.entries.forEach((item) => {
             if (item.type === "book") books++;
             else if (item.type === "pdf") pdfs++;
+            else if (item.type === "epub") epubs++;
             else drafts++;
 
             const isClickable = Boolean(item.href);
@@ -530,6 +537,7 @@
         const parts = [];
         if (books) parts.push(`${books} book`);
         if (pdfs) parts.push(`${pdfs} pdf`);
+        if (epubs) parts.push(`${epubs} epub`);
         if (drafts) parts.push(`${drafts} draft`);
         introSummary.textContent = parts.join(" · ");
 

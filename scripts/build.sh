@@ -7,15 +7,21 @@ OUT_DIR="$ROOT_DIR/_site"
 rm -rf "$OUT_DIR"
 mkdir -p "$OUT_DIR"
 
-# Salin halaman portal utama & katalog JSON
+# Salin halaman portal utama, EPUB reader, & katalog JSON
 cp "$ROOT_DIR/index.html" "$OUT_DIR/index.html"
+if [[ -f "$ROOT_DIR/reader.html" ]]; then
+  cp "$ROOT_DIR/reader.html" "$OUT_DIR/reader.html"
+fi
 if [[ -f "$ROOT_DIR/catalog.json" ]]; then
   cp "$ROOT_DIR/catalog.json" "$OUT_DIR/catalog.json"
 fi
 
-# Salin koleksi PDF lokal jika ada
+# Salin koleksi PDF & EPUB lokal jika ada
 if [[ -d "$ROOT_DIR/pdfs" ]]; then
   cp -r "$ROOT_DIR/pdfs" "$OUT_DIR/pdfs"
+fi
+if [[ -d "$ROOT_DIR/epubs" ]]; then
+  cp -r "$ROOT_DIR/epubs" "$OUT_DIR/epubs"
 fi
 
 # Build setiap mdBook di dalam folder books/
