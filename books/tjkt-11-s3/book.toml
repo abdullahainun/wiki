@@ -1,7 +1,7 @@
 [book]
-title = "TJKT Kelas 11 — SMK Maskumambang"
+title = "TJKT Kelas 11 (Semester 3) — SMK Maskumambang"
 authors = ["SMK Maskumambang"]
-description = "Modul Pembelajaran Kelas 11 TKJ/TJKT Semester Genap (Linux OS, ASJ, AIJ MikroTik, Otomasi & Docker)."
+description = "Modul Pembelajaran Kelas 11 TKJ/TJKT Semester Ganjil (Dasar Jaringan, IPv4 & Subnetting, Protokol Inti, Switching & Routing Dasar)."
 language = "id"
 src = "src"
 

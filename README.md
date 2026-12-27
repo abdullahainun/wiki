@@ -12,7 +12,10 @@ smkm-docs/
 ├── .github/workflows/
 │   └── deploy.yml                    # Auto-deploy ke GitHub Pages saat push ke main
 └── books/
-    └── tjkt-11/                      # Buku Kelas 11 TKJ/TJKT (Semester Genap)
+    ├── tjkt-11-s3/                   # Buku Kelas 11 TKJ/TJKT (Semester 3 - Ganjil)
+    │   ├── book.toml
+    │   └── src/
+    └── tjkt-11-s4/                   # Buku Kelas 11 TKJ/TJKT (Semester 4 - Genap)
         ├── book.toml
         └── src/
 ```
@@ -21,7 +24,9 @@ smkm-docs/
 
 ### Preview 1 Buku Spesifik (Live Reload)
 ```bash
-mdbook serve books/tjkt-11 --open
+mdbook serve books/tjkt-11-s3 --open
+# atau
+mdbook serve books/tjkt-11-s4 --open
 ```
 
 ### Build Seluruh Portal & Semua Buku Sekaligus
