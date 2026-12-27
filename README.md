@@ -12,12 +12,10 @@ smkm-docs/
 ├── .github/workflows/
 │   └── deploy.yml                    # Auto-deploy ke GitHub Pages saat push ke main
 └── books/
+    ├── tjkt-10-s1/                   # Buku Kelas 10 TKJ/TJKT (Semester 1 - Ganjil)
+    ├── tjkt-10-s2/                   # Buku Kelas 10 TKJ/TJKT (Semester 2 - Genap)
     ├── tjkt-11-s3/                   # Buku Kelas 11 TKJ/TJKT (Semester 3 - Ganjil)
-    │   ├── book.toml
-    │   └── src/
     └── tjkt-11-s4/                   # Buku Kelas 11 TKJ/TJKT (Semester 4 - Genap)
-        ├── book.toml
-        └── src/
 ```
 
 ## Menjalankan Secara Lokal

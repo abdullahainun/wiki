@@ -1,0 +1,27 @@
+[book]
+title = "TJKT Kelas 10 (Semester 1) — SMK Maskumambang"
+authors = ["SMK Maskumambang"]
+description = "Modul Pembelajaran Kelas 10 TKJ/TJKT Semester 1 (Profesi TJKT & K3LH, Arsitektur & Perakitan Komputer, Instalasi Sistem Operasi)."
+language = "id"
+src = "src"
+
+[build]
+build-dir = "book"
+create-missing = false
+
+[output.html]
+default-theme = "light"
+preferred-dark-theme = "navy"
+smart-punctuation = true
+additional-css = ["theme/custom.css"]
+additional-js = ["theme/mermaid-init.js"]
+# git-repository-url = "https://github.com/<username>/smkm-docs"
+
+[output.html.fold]
+enable = true
+level = 0
+
+[output.html.search]
+enable = true
+limit-results = 30
+teaser-word-count = 30
