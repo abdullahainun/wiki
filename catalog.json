@@ -119,6 +119,23 @@
           "keywords": "epub buku saku reader browser tjkt linux mikrotik ukk"
         }
       ]
+    },
+    {
+      "id": "tools",
+      "path": "tools/",
+      "label": "Simulator & Alat Bantu Praktikum Interaktif",
+      "entries": [
+        {
+          "slug": "protocol-explorer",
+          "href": "https://protocol-explorer-alpha.vercel.app/",
+          "type": "tool",
+          "external": true,
+          "info": "web · sim",
+          "title": "Protocol Explorer — Simulator Network Protocol Interaktif",
+          "topics": "Simulasi visual cara kerja protokol jaringan secara interaktif (TCP/UDP, HTTP, DNS, ARP, & alur paket)",
+          "keywords": "tool simulator network protocol explorer tcp udp http dns arp osi interaktif praktikum"
+        }
+      ]
     }
   ]
 }

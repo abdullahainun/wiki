@@ -20,6 +20,7 @@
       --link: #0047ab;
       --type-pdf: #9a3412;
       --type-epub: #4338ca;
+      --type-tool: #0f766e;
       --type-book: #166534;
 
       --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -38,6 +39,7 @@
       --link: #60a5fa;
       --type-pdf: #fb923c;
       --type-epub: #a78bfa;
+      --type-tool: #2dd4bf;
       --type-book: #4ade80;
     }
 
@@ -319,6 +321,10 @@
       color: var(--type-epub);
     }
 
+    td.col-type.t-tool {
+      color: var(--type-tool);
+    }
+
     td.col-info {
       font-family: var(--mono);
       font-size: 0.76rem;
@@ -491,7 +497,7 @@
       function buildCatalog(data) {
         introText.textContent = `${data.title} — ${data.subtitle}`;
 
-        let books = 0, pdfs = 0, epubs = 0, drafts = 0;
+        let books = 0, pdfs = 0, epubs = 0, tools = 0, drafts = 0;
         const rowsHtml = [];
 
         data.groups.forEach((group) => {
@@ -509,11 +515,13 @@
             if (item.type === "book") books++;
             else if (item.type === "pdf") pdfs++;
             else if (item.type === "epub") epubs++;
+            else if (item.type === "tool") tools++;
             else drafts++;
 
             const isClickable = Boolean(item.href);
             const isExt = Boolean(item.external);
-            const targetAttr = item.type === "pdf" ? ' target="_blank" rel="noopener"' : "";
+            const openNewTab = item.type === "pdf" || isExt;
+            const targetAttr = openNewTab ? ' target="_blank" rel="noopener"' : "";
             const extMark = isExt ? '<span class="ext" title="External link">&#8599;</span>' : "";
             const pathCell = isClickable
               ? `<a href="${esc(item.href)}"${targetAttr}>${esc(item.slug)}</a>${extMark}`
@@ -523,7 +531,7 @@
             const rowClasses = ["entry", isClickable ? "clickable" : "is-draft"].join(" ");
 
             rowsHtml.push(
-              `<tr class="${rowClasses}" data-group="${esc(group.id)}" data-href="${esc(item.href || "")}" data-newtab="${item.type === "pdf" ? "1" : "0"}" data-haystack="${esc(haystack)}">` +
+              `<tr class="${rowClasses}" data-group="${esc(group.id)}" data-href="${esc(item.href || "")}" data-newtab="${openNewTab ? "1" : "0"}" data-haystack="${esc(haystack)}">` +
                 `<td class="path">${pathCell}</td>` +
                 `<td><span class="title">${esc(item.title)}</span><span class="topics">${esc(item.topics)}</span></td>` +
                 `<td class="col-type t-${esc(item.type)}">${esc(item.type)}</td>` +
@@ -538,6 +546,7 @@
         if (books) parts.push(`${books} book`);
         if (pdfs) parts.push(`${pdfs} pdf`);
         if (epubs) parts.push(`${epubs} epub`);
+        if (tools) parts.push(`${tools} tool`);
         if (drafts) parts.push(`${drafts} draft`);
         introSummary.textContent = parts.join(" · ");
 
