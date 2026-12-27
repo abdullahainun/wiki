@@ -21,3 +21,13 @@
   - [DNS Server (Bind9)](./02-administrasi-server-linux/04-dns-server-bind9.md)
   - [File Server (Samba) & DHCP Server](./02-administrasi-server-linux/05-file-server-dan-dhcp.md)
   - [Mini Proyek Terpadu ASJ](./02-administrasi-server-linux/06-mini-proyek-asj.md)
+
+# Modul 3: Infrastruktur Jaringan & Router (AIJ)
+
+- [Ringkasan Modul](./03-infrastruktur-jaringan-mikrotik/README.md)
+  - [Pengenalan MikroTik & Akses Awal](./03-infrastruktur-jaringan-mikrotik/01-pengenalan-mikrotik-dan-akses.md)
+  - [Gateway Internet, NAT, & DHCP](./03-infrastruktur-jaringan-mikrotik/02-gateway-nat-dan-dhcp.md)
+  - [Segmentasi Jaringan dengan VLAN](./03-infrastruktur-jaringan-mikrotik/03-vlan-dan-switching.md)
+  - [Firewall Filter & Keamanan Jaringan](./03-infrastruktur-jaringan-mikrotik/04-firewall-filter-dan-keamanan.md)
+  - [Manajemen Bandwidth (Simple Queue)](./03-infrastruktur-jaringan-mikrotik/05-manajemen-bandwidth.md)
+  - [Mini Proyek Terpadu AIJ](./03-infrastruktur-jaringan-mikrotik/06-mini-proyek-aij.md)

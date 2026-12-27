@@ -13,5 +13,6 @@ Dokumentasi ini berisi kumpulan materi pembelajaran, catatan teknis, dan panduan
 
 1. **Modul 1 — Sistem Operasi & Linux OS**: Memahami cara kerja sistem operasi dan penguasaan dasar Linux (terminal, manajemen file, hak akses, proses, dan jaringan).
 2. **Modul 2 — Administrasi Server Linux (ASJ)**: Praktikum membangun dan mengamankan layanan server Ubuntu (IP Statis, SSH, Firewall UFW, Web Server Nginx, DNS Server Bind9, File Server Samba, dan DHCP Server).
+3. **Modul 3 — Infrastruktur Jaringan & Router (AIJ)**: Praktikum konfigurasi router menggunakan MikroTik RouterOS (Gateway & NAT, DHCP, VLAN, Firewall Filter, dan Manajemen Bandwidth).
 
 > Modul lain akan terus ditambahkan secara bertahap seiring berjalannya pembelajaran.
