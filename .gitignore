@@ -1,0 +1,9 @@
+# Hasil build mdBook
+/book/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/
+.idea/

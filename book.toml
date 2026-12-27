@@ -1,0 +1,25 @@
+[book]
+title = "SMK Maskumambang — Modul Pembelajaran"
+authors = ["SMK Maskumambang"]
+description = "Kumpulan materi course dan panduan praktikum SMK Maskumambang."
+language = "id"
+src = "src"
+
+[build]
+build-dir = "book"
+create-missing = false
+
+[output.html]
+default-theme = "light"
+preferred-dark-theme = "navy"
+smart-punctuation = true
+# git-repository-url = "https://github.com/<username>/smkm-docs"
+
+[output.html.fold]
+enable = true
+level = 0
+
+[output.html.search]
+enable = true
+limit-results = 30
+teaser-word-count = 30
