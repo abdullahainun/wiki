@@ -1,41 +1,108 @@
 # 1.2 Mengenal Linux
 
+> **Target Belajar**: Setelah membaca bab ini, kamu memahami sejarah singkat Linux, konsep *open source*, perbedaan kernel dan distro, serta siap menyiapkan lingkungan belajar Linux sendiri.
+
 ## Sejarah Singkat Linux
 
-Pada tahun **1991**, seorang mahasiswa dari Finlandia bernama **Linus Torvalds** membuat sebuah kernel sistem operasi secara gratis dan terbuka (*open source*) sebagai proyek pribadi. Kernel tersebut kemudian dinamai **Linux**.
+Pada tahun **1991**, **Linus Torvalds**—saat itu mahasiswa ilmu komputer di Universitas Helsinki, Finlandia—mulai menulis kernel sistem operasi sendiri sebagai proyek hobi yang gratis dan terbuka. Ia membagikannya ke internet sehingga programmer dari seluruh dunia bisa ikut memperbaiki dan mengembangkannya.
 
-Kernel Linux kemudian dipadukan dengan perangkat lunak dan utilitas dari proyek **GNU** (yang dipelopori oleh Richard Stallman), sehingga membentuk sistem operasi lengkap yang sering disebut **GNU/Linux** atau singkatnya **Linux**.
+Di sisi lain, sejak tahun 1983, **Richard Stallman** telah membangun proyek **GNU** yang berisi banyak perangkat lunak bebas (compiler `gcc`, shell `bash`, utilitas file `coreutils`, dan lainnya), tetapi belum memiliki kernel yang matang.
 
-## Kenapa Belajar Linux Itu Penting?
+Ketika **kernel Linux** digabungkan dengan **perangkat lunak GNU**, lahirlah sistem operasi lengkap yang dikenal sebagai **GNU/Linux** atau populer disebut **Linux**.
 
-- **Dominan di Dunia Server & Cloud**: Sebagian besar server web, cloud (AWS, GCP, Azure), dan superkomputer di dunia berjalan di atas Linux.
-- **Gratis & Open Source**: Kode sumbernya terbuka, boleh dipelajari, dimodifikasi, dan didistribusikan secara legal tanpa biaya lisensi.
-- **Ringan & Stabil**: Dapat berjalan di komputer berspesifikasi rendah hingga server berskala besar, serta jarang membutuhkan *restart*.
-- **Ramah Developer & SysAdmin**: Dilengkapi *shell* dan tool bawaan yang sangat kuat untuk otomasi, pemrograman, dan administrasi jaringan.
+## Mengenal Open Source & Lisensi Bebas
 
-## Mengenal Distro (Distribusi) Linux
+Linux dirilis di bawah lisensi **GPL (*GNU General Public License*)**. Artinya, siapa pun bebas untuk:
 
-Karena Linux bersifat terbuka, berbagai komunitas dan perusahaan mengemas kernel Linux bersama *package manager*, tampilan desktop, dan aplikasi bawaan masing-masing. Paket inilah yang disebut **Distro Linux**.
+1. **Menggunakan** sistem operasi untuk keperluan pribadi, pendidikan, maupun komersial tanpa biaya lisensi.
+2. **Mempelajari** kode sumbernya (*source code*) untuk memahami cara kerjanya.
+3. **Memodifikasi** sesuai kebutuhan (misalnya membuat distro khusus sekolah atau router).
+4. **Mendistribusikan ulang** versi asli maupun hasil modifikasinya.
 
-| Keluarga Distro | Contoh Distro | Package Manager | Cocok Untuk |
+> **Penting**: *Open source* bukan hanya soal "gratis", melainkan soal **kebebasan, transparansi keamanan, dan kolaborasi global**.
+
+## Kenapa Siswa SMK Wajib Kenal Linux?
+
+- **Tulang Punggung Internet & Cloud**: Lebih dari 90% server cloud (AWS, Google Cloud, Azure), web server, dan container (Docker/Kubernetes) berjalan di Linux.
+- **Standar Industri TKJ/TJKT & RPL/PPLG**: Administrasi server, konfigurasi jaringan, *cybersecurity*, hingga *deployment* aplikasi web modern sangat bergantung pada keterampilan Linux.
+- **Stabil & Hemat Sumber Daya**: Server Linux bisa menyala berbulan-bulan bahkan bertahun-tahun tanpa perlu *restart*, dan bisa berjalan lancar di spesifikasi komputer lama.
+- **Aman & Terstruktur**: Sistem hak akses multi-user dan repositori paket resmi membuat Linux lebih tahan terhadap virus/malware tradisional dibanding instalasi sembarangan.
+
+## Kernel Linux vs Distro Linux
+
+Banyak pemula mengira "Ubuntu" dan "Linux" adalah dua hal yang terpisah. Padahal:
+
+```text
+Distro Linux = Kernel Linux
+             + Utilitas GNU (bash, ls, cp, dll.)
+             + Package Manager (apt, dnf, pacman)
+             + Aplikasi & Desktop Environment (GNOME, KDE, XFCE, atau CLI saja)
+```
+
+Karena semua komponennya bisa dirakit sesuai kebutuhan, muncullah berbagai **Distro (Distribusi) Linux**:
+
+| Keluarga Distro | Contoh Distro | Package Manager | Karakteristik & Penggunaan |
 | :--- | :--- | :--- | :--- |
-| **Debian** | Debian, Ubuntu, Linux Mint, Kali Linux | `apt` (`.deb`) | Pemula, desktop, server, keamanan siber |
-| **Red Hat** | Fedora, RHEL, Rocky Linux, AlmaLinux | `dnf` (`.rpm`) | Enterprise server, workstation developer |
-| **Arch** | Arch Linux, Manjaro, EndeavourOS | `pacman` | Pengguna lanjutan yang ingin kustomisasi penuh |
+| **Debian** | Debian, Ubuntu, Linux Mint, Kali Linux | `apt` (`.deb`) | Dokumentasi melimpah, ramah pemula, populer untuk server & *security* |
+| **Red Hat** | Fedora, RHEL, Rocky Linux, AlmaLinux | `dnf` (`.rpm`) | Standar perusahaan besar (*enterprise server*) |
+| **Arch** | Arch Linux, Manjaro, EndeavourOS | `pacman` | *Rolling release* (selalu versi terbaru), kustomisasi penuh untuk pengguna lanjutan |
+| **Alpine** | Alpine Linux | `apk` | Super ringan (~5 MB), favorit untuk image Docker / container |
 
-> **Rekomendasi untuk Praktikum**: Pada modul ini, contoh perintah manajemen paket akan menggunakan **Ubuntu / Debian** (`apt`) karena paling populer untuk pemula dan server.
+> **Catatan Modul**: Seluruh praktik pada modul ini menggunakan perintah standar keluarga **Debian / Ubuntu** (`apt`) karena paling umum dijumpai di lab sekolah, ujian kompetensi (UKK), dan server cloud.
 
-## Cara Menyiapkan Lingkungan Belajar Linux
+## Memilih Cara Belajar Linux
 
-Kamu tidak harus menghapus Windows di laptop/PC untuk belajar Linux. Ada beberapa cara aman:
+Kamu **tidak perlu menghapus Windows** di laptopmu untuk mulai praktik Linux. Pilih salah satu metode berikut sesuai kondisi perangkat:
 
-1. **Virtual Machine (VM)** *(disarankan untuk lab)*: Menggunakan **VirtualBox** atau **VMware** untuk menjalankan Ubuntu Desktop/Server di dalam Windows.
-2. **WSL (Windows Subsystem for Linux)**: Menjalankan terminal Ubuntu langsung di Windows 10/11 dengan perintah `wsl --install`.
-3. **Live USB**: Menjalankan Linux langsung dari flashdisk tanpa menginstal ke hard disk.
-4. **Dual Boot**: Menginstal Linux berdampingan dengan Windows di satu komputer.
+| Metode | Kelebihan | Kekurangan | Rekomendasi |
+| :--- | :--- | :--- | :--- |
+| **Virtual Machine (VirtualBox / VMware)** | Aman, punya tampilan penuh, bisa *snapshot* & eksperimen jaringan antar-VM | Membutuhkan RAM minimal 4–8 GB | **Paling disarankan untuk praktikum lab SMK** |
+| **WSL 2 (Windows Subsystem for Linux)** | Ringan, langsung terintegrasi dengan Windows 10/11 | Fokus pada terminal (CLI), bukan full VM | Sangat cocok untuk latihan CLI cepat di laptop Windows |
+| **Live USB** | Tidak mengubah hard disk sama sekali | Data hilang saat restart (kecuali pakai *persistence*) | Cocok untuk mencoba distro atau *troubleshooting* PC |
+| **Dual Boot** | Performa 100% native hardware | Perlu partisi disk dengan hati-hati | Cocok jika sudah nyaman memakai Linux sehari-hari |
 
-## Latihan Singkat
+### Tips Cepat Menjalankan WSL di Windows 10/11
 
-1. Jelaskan perbedaan antara **kernel Linux** dan **distro Linux**.
-2. Jika kamu ingin membangun server web untuk latihan di lab sekolah, distro mana yang akan kamu pilih dan mengapa?
-3. Siapkan minimal satu lingkungan Linux (VM VirtualBox atau WSL) dan pastikan kamu bisa membuka **Terminal**.
+Jika menggunakan laptop Windows, buka **PowerShell (Run as Administrator)** lalu jalankan:
+
+```powershell
+wsl --install -d Ubuntu
+```
+
+Setelah restart, kamu akan diminta membuat `username` dan `password` Linux, lalu langsung masuk ke terminal Ubuntu.
+
+## Cek Informasi Sistem Linux Pertamamu
+
+Setelah berhasil masuk ke terminal Linux, coba jalankan beberapa perintah perkenalan berikut:
+
+```bash
+# Melihat versi kernel dan arsitektur CPU
+uname -a
+
+# Melihat nama dan versi distro yang dipakai
+cat /etc/os-release
+
+# Melihat berapa lama sistem sudah menyala
+uptime
+```
+
+Contoh output yang akan muncul:
+
+```text
+Linux smkm-lab 6.8.0-45-generic #45-Ubuntu SMP x86_64 GNU/Linux
+PRETTY_NAME="Ubuntu 24.04.1 LTS"
+```
+
+---
+
+## Latihan & Evaluasi 1.2
+
+### A. Pertanyaan Pemahaman
+1. Apa perbedaan antara **kernel Linux** dan **distro Linux**? Berikan 2 contoh distro beserta keluarga dasarnya.
+2. Jelaskan 3 alasan mengapa Linux sangat dominan digunakan di lingkungan server dibandingkan sistem operasi desktop biasa.
+3. Mengapa **Virtual Machine** lebih direkomendasikan daripada *dual boot* saat siswa baru pertama kali belajar administrasi Linux?
+
+### B. Tugas Praktikum
+1. Siapkan satu lingkungan Linux (Ubuntu di VirtualBox atau WSL).
+2. Buka terminal dan jalankan `uname -a` serta `cat /etc/os-release`.
+3. Catat **versi kernel**, **arsitektur CPU**, dan **nama distro** yang terpasang di mesinmu.
