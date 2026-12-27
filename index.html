@@ -18,7 +18,8 @@
       --rule: #d4d4d8;
       --rule-light: #e4e4e7;
       --link: #0047ab;
-      --link-visited: #4c1d95;
+      --type-pdf: #9a3412;
+      --type-book: #166534;
 
       --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
       --sans: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
@@ -34,7 +35,8 @@
       --rule: #27272a;
       --rule-light: #1e1e22;
       --link: #60a5fa;
-      --link-visited: #a78bfa;
+      --type-pdf: #fb923c;
+      --type-book: #4ade80;
     }
 
     * {
@@ -56,7 +58,7 @@
     }
 
     .wrap {
-      max-width: 920px;
+      max-width: 960px;
       width: 100%;
       margin: 0 auto;
       padding: 2.25rem 1.25rem 3rem;
@@ -102,7 +104,7 @@
     }
 
     .intro {
-      padding: 1rem 0 1.25rem;
+      padding: 1rem 0 1.15rem;
       color: var(--fg-muted);
       display: flex;
       flex-wrap: wrap;
@@ -146,17 +148,15 @@
       padding: 0.1rem 0;
     }
 
-    .filters button:hover {
+    .filters button:hover,
+    .filters button.active {
       color: var(--fg);
       text-decoration: underline;
       text-underline-offset: 3px;
     }
 
     .filters button.active {
-      color: var(--fg);
       font-weight: 600;
-      text-decoration: underline;
-      text-underline-offset: 3px;
     }
 
     .search {
@@ -174,7 +174,7 @@
       font-family: var(--mono);
       font-size: 0.8rem;
       padding: 0.2rem 0.1rem;
-      width: 210px;
+      width: 220px;
       outline: none;
     }
 
@@ -206,11 +206,17 @@
       border-bottom: 1px solid var(--rule);
     }
 
-    thead th.num,
-    tbody td.num {
+    thead th.col-type,
+    tbody td.col-type {
+      width: 72px;
+      white-space: nowrap;
+    }
+
+    thead th.col-info,
+    tbody td.col-info {
       text-align: right;
       white-space: nowrap;
-      width: 68px;
+      width: 120px;
     }
 
     tbody tr.group-row td {
@@ -232,23 +238,30 @@
 
     tbody tr.entry {
       border-bottom: 1px solid var(--rule-light);
+    }
+
+    tbody tr.entry.clickable {
       cursor: pointer;
     }
 
-    tbody tr.entry:hover {
+    tbody tr.entry.clickable:hover {
       background: var(--bg-hover);
     }
 
+    tbody tr.entry.is-draft {
+      opacity: 0.62;
+    }
+
     tbody td {
-      padding: 0.75rem 0.6rem;
+      padding: 0.72rem 0.6rem;
       vertical-align: top;
     }
 
     td.path {
       font-family: var(--mono);
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       white-space: nowrap;
-      width: 138px;
+      width: 175px;
     }
 
     td.path a {
@@ -257,16 +270,26 @@
       font-weight: 500;
     }
 
-    tbody tr.entry:hover td.path a {
+    tbody tr.entry.clickable:hover td.path a {
       text-decoration: underline;
       text-underline-offset: 2px;
+    }
+
+    td.path .draft-slug {
+      color: var(--fg-faint);
+    }
+
+    .ext {
+      font-size: 0.75em;
+      color: var(--fg-faint);
+      margin-left: 0.25rem;
     }
 
     .title {
       font-weight: 600;
       color: var(--fg);
       display: block;
-      margin-bottom: 0.15rem;
+      margin-bottom: 0.14rem;
     }
 
     .topics {
@@ -275,11 +298,26 @@
       display: block;
     }
 
-    td.num {
+    td.col-type {
       font-family: var(--mono);
-      font-size: 0.8rem;
+      font-size: 0.75rem;
+      padding-top: 0.78rem;
       color: var(--fg-faint);
-      padding-top: 0.8rem;
+    }
+
+    td.col-type.t-book {
+      color: var(--type-book);
+    }
+
+    td.col-type.t-pdf {
+      color: var(--type-pdf);
+    }
+
+    td.col-info {
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      color: var(--fg-faint);
+      padding-top: 0.78rem;
     }
 
     /* Empty State */
@@ -304,7 +342,7 @@
 
     /* Footer */
     footer {
-      max-width: 920px;
+      max-width: 960px;
       width: 100%;
       margin: 0 auto;
       padding: 1rem 1.25rem 2rem;
@@ -322,15 +360,14 @@
       display: none !important;
     }
 
-    @media (max-width: 640px) {
-      thead th.num,
-      tbody td.num {
+    @media (max-width: 700px) {
+      thead th.col-info,
+      tbody td.col-info {
         display: none;
       }
 
       td.path {
         width: auto;
-        padding-right: 0.5rem;
       }
 
       .search input {
@@ -347,21 +384,18 @@
     </header>
 
     <div class="intro">
-      <div>SMK Maskumambang &mdash; Modul &amp; Panduan Praktikum TJKT (Kelas 10&ndash;12)</div>
-      <div class="intro-summary">6 buku &middot; 20 modul</div>
+      <div id="introText">SMK Maskumambang &mdash; Indeks modul ajar, panduan praktikum, dan referensi PDF.</div>
+      <div id="introSummary" class="intro-summary">loading...</div>
     </div>
 
     <div class="toolbar">
-      <div class="filters" role="tablist" aria-label="Filter kelas">
+      <div id="filterBar" class="filters" role="tablist" aria-label="Filter direktori">
         <span>filter:</span>
         <button class="active" data-filter="all" type="button">all</button>
-        <button data-filter="k10" type="button">kelas-10</button>
-        <button data-filter="k11" type="button">kelas-11</button>
-        <button data-filter="k12" type="button">kelas-12</button>
       </div>
       <label class="search">
         <span>/</span>
-        <input id="searchInput" type="search" placeholder="cari topik..." autocomplete="off" />
+        <input id="searchInput" type="search" placeholder="cari mapel, topik, pdf..." autocomplete="off" />
       </label>
     </div>
 
@@ -370,77 +404,11 @@
         <tr>
           <th>Path</th>
           <th>Materi &amp; Cakupan</th>
-          <th class="num">Sem</th>
-          <th class="num">Mod</th>
+          <th class="col-type">Type</th>
+          <th class="col-info">Info</th>
         </tr>
       </thead>
-      <tbody>
-        <tr class="group-row" data-grade="k10">
-          <td colspan="4">kelas-10/ <span>Fase E &mdash; Fondasi Hardware, Logika, &amp; Alat Ukur</span></td>
-        </tr>
-        <tr class="entry" data-href="./tjkt-10-s1/" data-grade="k10" data-search="kelas 10 semester 1 k3lh esd profesi perakitan komputer pc bios uefi troubleshooting hardware partisi mbr gpt rufus ventoy virtualbox instalasi os windows linux backup">
-          <td class="path"><a href="./tjkt-10-s1/">tjkt-10-s1/</a></td>
-          <td>
-            <span class="title">K3LH, Perakitan PC, &amp; Instalasi Sistem Operasi</span>
-            <span class="topics">Profesi TJKT &middot; ESD &amp; 5R &middot; Perakitan PC &middot; BIOS/UEFI &middot; Partisi MBR/GPT &middot; VirtualBox &middot; Backup 3-2-1</span>
-          </td>
-          <td class="num">01</td>
-          <td class="num">3</td>
-        </tr>
-        <tr class="entry" data-href="./tjkt-10-s2/" data-grade="k10" data-search="kelas 10 semester 2 biner desimal oktal heksadesimal gerbang logika and or not xor algoritma flowchart python variabel percabangan perulangan telekomunikasi ftth olt odp ont multimeter lan tester fiber optik">
-          <td class="path"><a href="./tjkt-10-s2/">tjkt-10-s2/</a></td>
-          <td>
-            <span class="title">Sistem Bilangan, Dasar Python, &amp; Alat Ukur TJKT</span>
-            <span class="topics">Biner/Heksa &middot; Gerbang Logika &middot; Flowchart &middot; Python Dasar &middot; FTTH (OLT&ndash;ODP&ndash;ONT) &middot; Multimeter &amp; Alat FO</span>
-          </td>
-          <td class="num">02</td>
-          <td class="num">3</td>
-        </tr>
-
-        <tr class="group-row" data-grade="k11">
-          <td colspan="4">kelas-11/ <span>Fase F &mdash; Jaringan Komputer, Server ASJ, &amp; Router AIJ</span></td>
-        </tr>
-        <tr class="entry" data-href="./tjkt-11-s3/" data-grade="k11" data-search="kelas 11 semester 3 jaringan komputer topologi kabel utp t568a t568b osi tcp ip ipv4 subnetting cidr vlsm tcp udp port arp icmp dhcp dora dns http https switch mac table static routing packet tracer gns3">
-          <td class="path"><a href="./tjkt-11-s3/">tjkt-11-s3/</a></td>
-          <td>
-            <span class="title">Dasar Jaringan, IPv4 Subnetting/VLSM, &amp; Static Routing</span>
-            <span class="topics">Topologi &amp; T568A/B &middot; OSI/TCP-IP &middot; Subnetting CIDR &amp; VLSM &middot; DHCP/DNS/ARP &middot; Packet Tracer</span>
-          </td>
-          <td class="num">03</td>
-          <td class="num">4</td>
-        </tr>
-        <tr class="entry" data-href="./tjkt-11-s4/" data-grade="k11" data-search="kelas 11 semester 4 sistem operasi linux cli chmod chown systemd ubuntu server asj netplan ip statis ssh ufw firewall nginx virtual host bind9 dns samba dhcp mikrotik aij winbox nat vlan simple queue bandwidth bash scripting cron git github docker compose">
-          <td class="path"><a href="./tjkt-11-s4/">tjkt-11-s4/</a></td>
-          <td>
-            <span class="title">Linux OS, Administrasi Server (ASJ), MikroTik (AIJ), &amp; Docker</span>
-            <span class="topics">Linux CLI &amp; systemd &middot; Netplan, SSH, UFW, Nginx, Bind9, Samba &middot; MikroTik NAT/VLAN/QoS &middot; Bash, Cron, Git, Docker</span>
-          </td>
-          <td class="num">04</td>
-          <td class="num">4</td>
-        </tr>
-
-        <tr class="group-row" data-grade="k12">
-          <td colspan="4">kelas-12/ <span>Keamanan, Cloud, PKL, &amp; Uji Kompetensi Keahlian</span></td>
-        </tr>
-        <tr class="entry" data-href="./tjkt-12-s5/" data-grade="k12" data-search="kelas 12 semester 5 keamanan jaringan cia triad nmap https tls ssl certbot reverse proxy nginx vpn wireguard fail2ban routing dinamis ospf mikrotik hotspot walled garden failover dual isp load balancing snmp monitoring uptime kuma cloud computing vps iaas paas saas">
-          <td class="path"><a href="./tjkt-12-s5/">tjkt-12-s5/</a></td>
-          <td>
-            <span class="title">Keamanan Jaringan, MikroTik Lanjut, Monitoring, &amp; Cloud</span>
-            <span class="topics">CIA Triad &amp; nmap &middot; Nginx Reverse Proxy &amp; TLS &middot; WireGuard &amp; Fail2ban &middot; OSPF, Hotspot, Failover &middot; Uptime Kuma &amp; VPS</span>
-          </td>
-          <td class="num">05</td>
-          <td class="num">3</td>
-        </tr>
-        <tr class="entry" data-href="./tjkt-12-s6/" data-grade="k12" data-search="kelas 12 semester 6 pkl praktik kerja lapangan sop industri troubleshooting sistematis ukk uji kompetensi keahlian simulasi ujian mikrotik linux server portofolio github cv teknis sertifikasi mtcna ccna linux wawancara">
-          <td class="path"><a href="./tjkt-12-s6/">tjkt-12-s6/</a></td>
-          <td>
-            <span class="title">Panduan PKL, Persiapan UKK TJKT, &amp; Portofolio Karier</span>
-            <span class="topics">SOP Industri &amp; Troubleshooting OSI &middot; Bedah &amp; Simulasi UKK (MikroTik + Server) &middot; GitHub, CV Teknis, MTCNA/CCNA</span>
-          </td>
-          <td class="num">06</td>
-          <td class="num">3</td>
-        </tr>
-      </tbody>
+      <tbody id="catalogBody"></tbody>
     </table>
 
     <div id="empty" class="empty">
@@ -450,7 +418,7 @@
 
   <footer>
     <span>SMK Maskumambang</span>
-    <span>mdBook</span>
+    <span>catalog.json &middot; mdBook</span>
   </footer>
 
   <script>
@@ -473,60 +441,131 @@
         setTheme(next);
       });
 
-      const entries = document.querySelectorAll("tr.entry");
-      const groups = document.querySelectorAll("tr.group-row");
-      const filterBtns = document.querySelectorAll(".filters button");
+      const tbody = document.getElementById("catalogBody");
+      const filterBar = document.getElementById("filterBar");
+      const introText = document.getElementById("introText");
+      const introSummary = document.getElementById("introSummary");
       const search = document.getElementById("searchInput");
       const empty = document.getElementById("empty");
       const resetBtn = document.getElementById("resetBtn");
 
-      entries.forEach((tr) => {
-        tr.addEventListener("click", (e) => {
-          if (e.target.tagName !== "A") {
-            window.location.href = tr.dataset.href;
-          }
-        });
-      });
+      let activeGroup = "all";
 
-      let grade = "all";
+      function esc(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
 
-      function render() {
+      function applyFilter() {
         const q = search.value.trim().toLowerCase();
-        let count = 0;
+        const entries = tbody.querySelectorAll("tr.entry");
+        const groups = tbody.querySelectorAll("tr.group-row");
+        let visible = 0;
 
         entries.forEach((tr) => {
-          const okGrade = grade === "all" || tr.dataset.grade === grade;
-          const okQuery = !q || (tr.dataset.search + " " + tr.textContent).toLowerCase().includes(q);
-          const show = okGrade && okQuery;
+          const okGroup = activeGroup === "all" || tr.dataset.group === activeGroup;
+          const okQuery = !q || tr.dataset.haystack.includes(q);
+          const show = okGroup && okQuery;
           tr.classList.toggle("hidden", !show);
-          if (show) count++;
+          if (show) visible++;
         });
 
         groups.forEach((gr) => {
-          const g = gr.dataset.grade;
-          const hasAny = document.querySelector(`tr.entry[data-grade="${g}"]:not(.hidden)`) !== null;
-          gr.classList.toggle("hidden", !hasAny);
+          const g = gr.dataset.group;
+          const any = tbody.querySelector(`tr.entry[data-group="${g}"]:not(.hidden)`) !== null;
+          gr.classList.toggle("hidden", !any);
         });
 
-        empty.style.display = count === 0 ? "block" : "none";
+        empty.style.display = visible === 0 ? "block" : "none";
       }
 
-      filterBtns.forEach((btn) => {
-        btn.addEventListener("click", () => {
-          filterBtns.forEach((b) => b.classList.remove("active"));
-          btn.classList.add("active");
-          grade = btn.dataset.filter;
-          render();
-        });
-      });
+      function buildCatalog(data) {
+        introText.textContent = `${data.title} — ${data.subtitle}`;
 
-      search.addEventListener("input", render);
+        let books = 0, pdfs = 0, drafts = 0;
+        const rowsHtml = [];
+
+        data.groups.forEach((group) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.dataset.filter = group.id;
+          btn.textContent = group.path;
+          filterBar.appendChild(btn);
+
+          rowsHtml.push(
+            `<tr class="group-row" data-group="${esc(group.id)}"><td colspan="4">${esc(group.path)} <span>${esc(group.label)}</span></td></tr>`
+          );
+
+          group.entries.forEach((item) => {
+            if (item.type === "book") books++;
+            else if (item.type === "pdf") pdfs++;
+            else drafts++;
+
+            const isClickable = Boolean(item.href);
+            const isExt = Boolean(item.external);
+            const targetAttr = item.type === "pdf" ? ' target="_blank" rel="noopener"' : "";
+            const extMark = isExt ? '<span class="ext" title="External link">&#8599;</span>' : "";
+            const pathCell = isClickable
+              ? `<a href="${esc(item.href)}"${targetAttr}>${esc(item.slug)}</a>${extMark}`
+              : `<span class="draft-slug">${esc(item.slug)}</span>`;
+
+            const haystack = `${group.path} ${group.label} ${item.slug} ${item.title} ${item.topics} ${item.type} ${item.info} ${item.keywords || ""}`.toLowerCase();
+            const rowClasses = ["entry", isClickable ? "clickable" : "is-draft"].join(" ");
+
+            rowsHtml.push(
+              `<tr class="${rowClasses}" data-group="${esc(group.id)}" data-href="${esc(item.href || "")}" data-newtab="${item.type === "pdf" ? "1" : "0"}" data-haystack="${esc(haystack)}">` +
+                `<td class="path">${pathCell}</td>` +
+                `<td><span class="title">${esc(item.title)}</span><span class="topics">${esc(item.topics)}</span></td>` +
+                `<td class="col-type t-${esc(item.type)}">${esc(item.type)}</td>` +
+                `<td class="col-info">${esc(item.info)}</td>` +
+              `</tr>`
+            );
+          });
+        });
+
+        tbody.innerHTML = rowsHtml.join("");
+        introSummary.textContent = `${books} book · ${pdfs} pdf · ${drafts} draft`;
+
+        tbody.querySelectorAll("tr.entry.clickable").forEach((tr) => {
+          tr.addEventListener("click", (e) => {
+            if (e.target.tagName === "A") return;
+            const href = tr.dataset.href;
+            if (!href) return;
+            if (tr.dataset.newtab === "1") {
+              window.open(href, "_blank", "noopener");
+            } else {
+              window.location.href = href;
+            }
+          });
+        });
+
+        filterBar.querySelectorAll("button").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            filterBar.querySelectorAll("button").forEach((b) => b.classList.remove("active"));
+            btn.classList.add("active");
+            activeGroup = btn.dataset.filter;
+            applyFilter();
+          });
+        });
+      }
+
+      fetch("./catalog.json")
+        .then((res) => res.json())
+        .then(buildCatalog)
+        .catch(() => {
+          introSummary.textContent = "gagal memuat catalog.json";
+        });
+
+      search.addEventListener("input", applyFilter);
 
       resetBtn.addEventListener("click", () => {
         search.value = "";
-        grade = "all";
-        filterBtns.forEach((b) => b.classList.toggle("active", b.dataset.filter === "all"));
-        render();
+        activeGroup = "all";
+        filterBar.querySelectorAll("button").forEach((b) => b.classList.toggle("active", b.dataset.filter === "all"));
+        applyFilter();
         search.focus();
       });
 

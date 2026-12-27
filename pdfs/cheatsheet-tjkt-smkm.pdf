@@ -1,0 +1,56 @@
+%PDF-1.4
+1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj
+2 0 obj << /Type /Pages /Kids [3 0 R] /Count 1 >> endobj
+3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >> endobj
+4 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Courier >> endobj
+5 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Courier-Bold >> endobj
+6 0 obj << /Length 2883 >>
+stream
+BT
+/F2 15 Tf 1 0 0 1 48 795 Tm (SMK MASKUMAMBANG - CHEATSHEET CEPAT TJKT) Tj
+/F1 9 Tf 1 0 0 1 48 773 Tm (Referensi Praktikum Lab: Subnetting IPv4, Linux CLI, & MikroTik RouterOS) Tj
+/F1 9 Tf 1 0 0 1 48 757 Tm (------------------------------------------------------------------------) Tj
+/F2 11 Tf 1 0 0 1 48 741 Tm (1. TABEL SUBNETTING IPv4 \(/24 - /30\)) Tj
+/F1 9 Tf 1 0 0 1 48 723 Tm (Prefix | Subnet Mask     | Blok | Host Usable | Penggunaan Umum) Tj
+/F1 9 Tf 1 0 0 1 48 707 Tm (/24    | 255.255.255.0   | 256  | 254         | 1 Gedung / LAN Besar) Tj
+/F1 9 Tf 1 0 0 1 48 691 Tm (/25    | 255.255.255.128 | 128  | 126         | 1-2 Lab Besar) Tj
+/F1 9 Tf 1 0 0 1 48 675 Tm (/26    | 255.255.255.192 | 64   | 62          | 1 Lab Komputer) Tj
+/F1 9 Tf 1 0 0 1 48 659 Tm (/27    | 255.255.255.224 | 32   | 30          | Ruang Guru / TU) Tj
+/F1 9 Tf 1 0 0 1 48 643 Tm (/28    | 255.255.255.240 | 16   | 14          | Ruang Server / CCTV) Tj
+/F1 9 Tf 1 0 0 1 48 627 Tm (/29    | 255.255.255.248 | 8    | 6           | Link Kecil / DMZ) Tj
+/F1 9 Tf 1 0 0 1 48 611 Tm (/30    | 255.255.255.252 | 4    | 2           | Point-to-Point Router) Tj
+/F2 11 Tf 1 0 0 1 48 579 Tm (2. PERINTAH PENTING LINUX SERVER \(UBUNTU\)) Tj
+/F1 9 Tf 1 0 0 1 48 561 Tm (ip -br a                  : Cek interface & alamat IP ringkas) Tj
+/F1 9 Tf 1 0 0 1 48 545 Tm (ip r                      : Cek routing table & default gateway) Tj
+/F1 9 Tf 1 0 0 1 48 529 Tm (sudo netplan try          : Uji konfigurasi IP statis dengan aman) Tj
+/F1 9 Tf 1 0 0 1 48 513 Tm (sudo ufw status verbose   : Cek status & aturan firewall UFW) Tj
+/F1 9 Tf 1 0 0 1 48 497 Tm (sudo ss -tulnp            : Cek port TCP/UDP yang sedang listening) Tj
+/F1 9 Tf 1 0 0 1 48 481 Tm (sudo nginx -t             : Validasi sintaks konfigurasi Nginx) Tj
+/F1 9 Tf 1 0 0 1 48 465 Tm (sudo named-checkconf      : Validasi konfigurasi Bind9 DNS) Tj
+/F1 9 Tf 1 0 0 1 48 449 Tm (journalctl -u <svc> -n 20 : Baca 20 baris log terakhir suatu service) Tj
+/F2 11 Tf 1 0 0 1 48 417 Tm (3. PERINTAH PENTING MIKROTIK ROUTEROS) Tj
+/F1 9 Tf 1 0 0 1 48 399 Tm (/ip dhcp-client print     : Cek IP WAN dari ISP) Tj
+/F1 9 Tf 1 0 0 1 48 383 Tm (/ip address print         : Cek daftar IP semua interface) Tj
+/F1 9 Tf 1 0 0 1 48 367 Tm (/ip firewall nat print    : Cek aturan NAT Masquerade) Tj
+/F1 9 Tf 1 0 0 1 48 351 Tm (/ip firewall filter print : Cek aturan proteksi & isolasi VLAN) Tj
+/F1 9 Tf 1 0 0 1 48 335 Tm (/queue simple print       : Cek aturan manajemen bandwidth) Tj
+/F1 9 Tf 1 0 0 1 48 319 Tm (/export file=backup-lab   : Export konfigurasi ke file teks .rsc) Tj
+/F2 11 Tf 1 0 0 1 48 287 Tm (4. ALUR TROUBLESHOOTING CEPAT \(OSI BOTTOM-UP\)) Tj
+/F1 9 Tf 1 0 0 1 48 269 Tm (1\) Cek fisik kabel/LED -> 2\) Cek IP \(ip a\) -> 3\) Ping Gateway ->) Tj
+/F1 9 Tf 1 0 0 1 48 253 Tm (4\) Ping 8.8.8.8 \(cek NAT/ISP\) -> 5\) nslookup google.com \(cek DNS\)) Tj
+ET
+endstream
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000000319 00000 n 
+0000000392 00000 n 
+trailer << /Size 7 /Root 1 0 R >>
+startxref
+3327
+%%EOF
