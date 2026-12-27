@@ -1,6 +1,6 @@
 {
   "title": "SMK Maskumambang",
-  "subtitle": "Indeks modul ajar, panduan praktikum, dan referensi buku PDF lintas jurusan.",
+  "subtitle": "Indeks modul ajar, panduan praktikum, dan referensi PDF jurusan TJKT (Kelas 10–12).",
   "groups": [
     {
       "id": "tjkt",
@@ -60,90 +60,6 @@
           "title": "Panduan PKL, Persiapan UKK TJKT, & Portofolio Karier",
           "topics": "SOP Industri & Troubleshooting OSI · Bedah & Simulasi UKK (MikroTik + Server) · GitHub, CV Teknis, MTCNA/CCNA",
           "keywords": "kelas 12 semester 6 pkl sop troubleshooting ukk simulasi ujian mikrotik linux server portofolio github cv mtcna ccna"
-        }
-      ]
-    },
-    {
-      "id": "pplg",
-      "path": "pplg/",
-      "label": "Pengembangan Perangkat Lunak & Gim (Sample Dump)",
-      "entries": [
-        {
-          "slug": "pplg-web-10/",
-          "href": null,
-          "type": "draft",
-          "info": "kls-10 · soon",
-          "title": "Pemrograman Web Dasar (HTML, CSS, & JavaScript)",
-          "topics": "Semantik HTML5 · Flexbox & Grid · DOM JavaScript · Deploy Statis GitHub Pages",
-          "keywords": "pplg rpl web html css javascript frontend kelas 10"
-        },
-        {
-          "slug": "pplg-db-11/",
-          "href": null,
-          "type": "draft",
-          "info": "kls-11 · soon",
-          "title": "Basis Data Relasional (SQL, ERD, & Normalisasi)",
-          "topics": "Desain ERD · Normalisasi 1NF–3NF · Query CRUD & JOIN · PostgreSQL / MariaDB",
-          "keywords": "pplg rpl database sql mysql mariadb postgresql erd crud join kelas 11"
-        },
-        {
-          "slug": "pplg-api-12/",
-          "href": null,
-          "type": "draft",
-          "info": "kls-12 · soon",
-          "title": "Backend REST API, Autentikasi, & Deployment",
-          "topics": "Arsitektur REST · JWT Auth · Pengujian API · Containerisasi & CI/CD",
-          "keywords": "pplg rpl backend rest api jwt auth nodejs python deploy kelas 12"
-        }
-      ]
-    },
-    {
-      "id": "dkv",
-      "path": "dkv/",
-      "label": "Desain Komunikasi Visual (Sample Dump)",
-      "entries": [
-        {
-          "slug": "dkv-grafis-10/",
-          "href": null,
-          "type": "draft",
-          "info": "kls-10 · soon",
-          "title": "Dasar Desain Grafis, Tipografi, & Tata Letak",
-          "topics": "Teori Warna CMYK/RGB · Grid & Hierarki Visual · Vektor (Inkscape) & Bitmap (GIMP)",
-          "keywords": "dkv multimedia desain grafis tipografi warna inkscape gimp kelas 10"
-        },
-        {
-          "slug": "dkv-uiux-11/",
-          "href": null,
-          "type": "draft",
-          "info": "kls-11 · soon",
-          "title": "Desain Antarmuka (UI/UX) & Prototipe Digital",
-          "topics": "Wireframing · Design System · Komponen Interaktif Figma · Usability Testing",
-          "keywords": "dkv ui ux figma wireframe prototype desain antarmuka kelas 11"
-        }
-      ]
-    },
-    {
-      "id": "umum",
-      "path": "umum/",
-      "label": "Mata Pelajaran Umum & Penunjang (Sample Dump)",
-      "entries": [
-        {
-          "slug": "umum-info-10/",
-          "href": null,
-          "type": "draft",
-          "info": "kls-10 · soon",
-          "title": "Informatika & Literasi Digital SMK",
-          "topics": "Berpikir Komputasional · Pengolah Dokumen & Spreadsheet · Etika & Keamanan Siber",
-          "keywords": "umum informatika spreadsheet dokumen literasi digital kelas 10"
-        },
-        {
-          "slug": "umum-eng-it/",
-          "href": null,
-          "type": "draft",
-          "info": "kls-11 · soon",
-          "title": "Bahasa Inggris Teknis untuk IT & Dokumentasi",
-          "topics": "Membaca Man Page & RFC · Menulis Commit & Laporan Bug · Wawancara Kerja IT",
-          "keywords": "umum bahasa inggris english teknis it dokumentasi wawancara"
         }
       ]
     },

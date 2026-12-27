@@ -527,7 +527,11 @@
         });
 
         tbody.innerHTML = rowsHtml.join("");
-        introSummary.textContent = `${books} book · ${pdfs} pdf · ${drafts} draft`;
+        const parts = [];
+        if (books) parts.push(`${books} book`);
+        if (pdfs) parts.push(`${pdfs} pdf`);
+        if (drafts) parts.push(`${drafts} draft`);
+        introSummary.textContent = parts.join(" · ");
 
         tbody.querySelectorAll("tr.entry.clickable").forEach((tr) => {
           tr.addEventListener("click", (e) => {
