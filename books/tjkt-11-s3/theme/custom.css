@@ -67,3 +67,33 @@ pre > code {
   height: auto;
   font-family: var(--font-sketch);
 }
+
+.portal-backlink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin-right: 0.6rem;
+  padding: 0.22rem 0.55rem;
+  border-radius: 5px;
+  border: 1px solid var(--table-border-color, rgba(128, 128, 128, 0.35));
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 500;
+  line-height: 1.2;
+  text-decoration: none !important;
+  color: var(--icons, inherit) !important;
+  white-space: nowrap;
+  transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+}
+
+.portal-backlink:hover {
+  color: var(--icons-hover, var(--fg, inherit)) !important;
+  border-color: var(--icons-hover, currentColor);
+  background: var(--quote-bg, rgba(128, 128, 128, 0.08));
+}
+
+@media (max-width: 600px) {
+  .portal-backlink .portal-label-domain {
+    display: none;
+  }
+}

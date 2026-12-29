@@ -57,7 +57,24 @@
     window.mermaid.run({ nodes: containers });
   }
 
+  function injectPortalBacklink() {
+    if (document.querySelector(".portal-backlink")) return;
+    const rightButtons = document.querySelector(".right-buttons");
+    if (!rightButtons) return;
+
+    const link = document.createElement("a");
+    link.className = "portal-backlink";
+    link.href = "/";
+    link.title = "Kembali ke Portal wiki.ainun.dev";
+    link.setAttribute("aria-label", "Kembali ke Portal wiki.ainun.dev");
+    link.innerHTML = '<span>&larr;</span><span>Portal</span><span class="portal-label-domain">&nbsp;/ wiki</span>';
+
+    rightButtons.insertBefore(link, rightButtons.firstChild);
+  }
+
   function init() {
+    injectPortalBacklink();
+
     const containers = prepareMermaidBlocks();
     if (containers.length === 0) return;
 
