@@ -1,0 +1,26 @@
+[book]
+title = "Cyber Security 03: Defensive Security & Blue Team CTF — Ainun's Wiki"
+authors = ["SMK Maskumambang", "Ainun Abdullah"]
+description = "Panduan praktikum Defensive Security & Blue Team Jeopardy CTF mencakup Reverse Engineering (Static/Dynamic, Z3, Anti-RE, Mobile/Flutter/Qt), Digital Forensics (Carving, PCAP, OS Artifacts, Volatility 3, Malware Analysis), dan SOC (SIEM & Log Forensics)."
+language = "id"
+src = "src"
+
+[build]
+build-dir = "book"
+create-missing = false
+
+[output.html]
+default-theme = "light"
+preferred-dark-theme = "navy"
+smart-punctuation = true
+additional-css = ["theme/custom.css"]
+additional-js = ["theme/mermaid-init.js"]
+
+[output.html.fold]
+enable = true
+level = 0
+
+[output.html.search]
+enable = true
+limit-results = 30
+teaser-word-count = 30

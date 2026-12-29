@@ -64,6 +64,40 @@
       ]
     },
     {
+      "id": "cybersec",
+      "path": "cybersec/",
+      "label": "Cyber Security & Persiapan Kompetisi (LKS / CTF)",
+      "entries": [
+        {
+          "slug": "cybersec-infra/",
+          "href": "./cybersec-infra/",
+          "type": "book",
+          "info": "buku-01 · 5 mod",
+          "title": "Infrastructure Hardening (Linux) & Lab Environment",
+          "topics": "Lab Proxmox & Tailscale · PAM & Audit SUID/Sudoers · Exposed Services & Default Config · UFW/Fail2ban & sysctl · Logging, Auditd, & SOP",
+          "keywords": "cyber security lks hardening linux proxmox tailscale pam pwquality faillock sudoers suid ssh nginx apache mysql vsftpd samba ufw iptables fail2ban sysctl rsyslog auditd sop"
+        },
+        {
+          "slug": "cybersec-offensive/",
+          "href": "./cybersec-offensive/",
+          "type": "book",
+          "info": "buku-02 · 4 mod",
+          "title": "Offensive Security & Red Team CTF (Crypto, Web, Pwn)",
+          "topics": "Classical/XOR/AES/RSA/ECC/PRNG · SQLi, XSS, JWT, IDOR, LFI, SSTI, XXE, Smuggling, OWASP API Top 10 · BOF, Format String, ROP, & Proteksi ELF",
+          "keywords": "cyber security lks offensive red team ctf cryptography rsa aes ecc ecdsa prng web sqli nosqli xss csrf jwt idor lfi ssti xxe deserialization prototype pollution race condition smuggling graphql websockets owasp api pwn binary bof rop ret2libc pie canary nx relro"
+        },
+        {
+          "slug": "cybersec-defensive/",
+          "href": "./cybersec-defensive/",
+          "type": "book",
+          "info": "buku-03 · 3 mod",
+          "title": "Defensive Security & Blue Team CTF (RE, Forensics, SOC)",
+          "topics": "Ghidra, GDB, Z3, Anti-RE, Mobile/Flutter/Qt · File Carving, PCAP/Wireshark, OS Artifacts, Volatility 3, Malware/YARA · Log Forensics & SIEM (Wazuh/Splunk)",
+          "keywords": "cyber security lks defensive blue team ctf reverse engineering ghidra gdb z3 ptrace patching apk kotlin flutter qt forensics binwalk foremost photorec pcap wireshark tshark os artifact windows linux volatility memory malware yara soc siem wazuh elk splunk evtx log"
+        }
+      ]
+    },
+    {
       "id": "ref-pdf",
       "path": "ref-pdf/",
       "label": "Referensi Buku PDF Lokal (Onno W. Purbo 2026 & Cheatsheet)",
@@ -109,6 +143,16 @@
           "keywords": "pdf lokal cheatsheet subnetting linux mikrotik troubleshooting smkm"
         },
         {
+          "slug": "cheatsheet-hardening.pdf",
+          "href": "./pdfs/cheatsheet-linux-hardening.pdf",
+          "type": "pdf",
+          "external": false,
+          "info": "local · ID",
+          "title": "Cheatsheet Cepat Linux Infrastructure Hardening (1 Halaman Siap Cetak)",
+          "topics": "Triage & Port Audit · PAM, Sudoers & SUID · Hardening SSH/Web/DB · UFW, Fail2ban & sysctl · Logging & Auditd",
+          "keywords": "pdf lokal cheatsheet cyber security linux hardening lks pam sudoers suid ssh ufw fail2ban sysctl auditd"
+        },
+        {
           "slug": "panduan-tjkt.epub",
           "href": "./reader.html?file=./epubs/panduan-singkat-tjkt.epub",
           "type": "epub",
@@ -117,6 +161,56 @@
           "title": "Buku Saku Praktikum TJKT (Contoh EPUB Reader di Browser)",
           "topics": "Ringkasan K3LH Lab · Perintah Dasar Linux & MikroTik · Checklist Persiapan UKK (dapat dibaca langsung di browser)",
           "keywords": "epub buku saku reader browser tjkt linux mikrotik ukk"
+        },
+        {
+          "slug": "owasp-wstg",
+          "href": "https://owasp.org/www-project-web-security-testing-guide/",
+          "type": "pdf",
+          "external": true,
+          "info": "open · EN",
+          "title": "OWASP Web Security Testing Guide (WSTG)",
+          "topics": "Panduan standar industri pengujian keamanan aplikasi Web & API (SQLi, XSS, Auth, Session, Business Logic, OWASP API Top 10)",
+          "keywords": "owasp wstg web security testing guide pdf cyber security sqli xss api"
+        },
+        {
+          "slug": "re4b-yurichev",
+          "href": "https://beginners.re/",
+          "type": "pdf",
+          "external": true,
+          "info": "open · EN",
+          "title": "Reverse Engineering for Beginners (RE4B) — Dennis Yurichev",
+          "topics": "Buku referensi gratis Assembly (x86_64/ARM), pola kompilasi C/C++, & teknik Reverse Engineering (tersedia PDF Full & LITE)",
+          "keywords": "reverse engineering beginners re4b dennis yurichev assembly x86 arm ghidra gdb pdf"
+        },
+        {
+          "slug": "ctf-field-guide",
+          "href": "https://trailofbits.github.io/ctf/",
+          "type": "book",
+          "external": true,
+          "info": "open · EN",
+          "title": "CTF Field Guide — Trail of Bits",
+          "topics": "Panduan terbuka persiapan Capture The Flag mencakup Web, Binary Exploitation, Reverse Engineering, Forensics, & Cryptography",
+          "keywords": "ctf field guide trail of bits cyber security jeopardy pwn web crypto forensics"
+        },
+        {
+          "slug": "applied-crypto",
+          "href": "https://toc.cryptobook.us/",
+          "type": "pdf",
+          "external": true,
+          "info": "open · EN",
+          "title": "A Graduate Course in Applied Cryptography — Boneh & Shoup",
+          "topics": "Buku teks terbuka kriptografi terapan (Block/Stream Ciphers, AES Modes, Hash, PRNG, RSA, & Digital Signatures)",
+          "keywords": "cryptography boneh shoup applied crypto pdf rsa aes prng hash signature"
+        },
+        {
+          "slug": "nist-sp800-123.epub",
+          "href": "./reader.html?file=./epubs/nist-sp800-123.epub",
+          "type": "epub",
+          "external": false,
+          "info": "reader · EN",
+          "title": "NIST SP 800-123 — Guide to General Server Security (EPUB Reader)",
+          "topics": "Panduan resmi NIST untuk perencanaan, instalasi, konfigurasi, & hardening keamanan server secara menyeluruh (dapat dibaca langsung di browser)",
+          "keywords": "nist sp 800 123 server security hardening epub reader linux infrastructure"
         }
       ]
     },
@@ -154,6 +248,46 @@
           "title": "MikroTikLab — Lab & Simulator MikroTik RouterOS",
           "topics": "Lingkungan latihan & referensi konfigurasi MikroTik RouterOS untuk praktikum AIJ, MTCNA, & persiapan UKK",
           "keywords": "tool lab simulator mikrotik routeros mikrotiklab aij mtcna ukk routing firewall"
+        },
+        {
+          "slug": "portswigger-academy",
+          "href": "https://portswigger.net/web-security",
+          "type": "tool",
+          "external": true,
+          "info": "web · lab",
+          "title": "PortSwigger Web Security Academy — Lab Web Exploitation Gratis",
+          "topics": "Platform latihan interaktif kerentanan Web (SQLi, XSS, CSRF, SSTI, XXE, JWT, Deserialization, Request Smuggling, Race Condition)",
+          "keywords": "portswigger burp web security academy lab ctf sqli xss jwt ssti xxe"
+        },
+        {
+          "slug": "cryptohack",
+          "href": "https://cryptohack.org/",
+          "type": "tool",
+          "external": true,
+          "info": "web · lab",
+          "title": "CryptoHack — Platform Latihan Kriptografi Modern",
+          "topics": "Tantangan interaktif kriptografi praktis (XOR, Modular Arithmetic, RSA Attacks, AES Modes, PRNG, & Elliptic Curves)",
+          "keywords": "cryptohack cryptography ctf rsa aes ecc prng xor python lab"
+        },
+        {
+          "slug": "pwn-college",
+          "href": "https://pwn.college/",
+          "type": "tool",
+          "external": true,
+          "info": "web · lab",
+          "title": "pwn.college — Platform Latihan Binary Exploitation & Reverse Engineering",
+          "topics": "Dojo praktik terstruktur untuk Linux low-level, Assembly, GDB, Buffer Overflow, Shellcode, Format String, & ROP",
+          "keywords": "pwn college binary exploitation reverse engineering gdb assembly bof rop shellcode"
+        },
+        {
+          "slug": "cyberdefenders",
+          "href": "https://cyberdefenders.org/",
+          "type": "tool",
+          "external": true,
+          "info": "web · lab",
+          "title": "CyberDefenders — Lab Blue Team, Digital Forensics, & SOC",
+          "topics": "Skenario investigasi DFIR & SOC berbasis kasus nyata (PCAP/Wireshark, Volatility Memory Forensics, OS Artifacts, & Log SIEM)",
+          "keywords": "cyberdefenders blue team dfir digital forensics soc siem pcap volatility malware"
         }
       ]
     }

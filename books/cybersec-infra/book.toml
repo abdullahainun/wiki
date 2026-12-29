@@ -1,0 +1,26 @@
+[book]
+title = "Cyber Security 01: Infrastructure Hardening & Lab — Ainun's Wiki"
+authors = ["SMK Maskumambang", "Ainun Abdullah"]
+description = "Panduan praktikum Infrastructure Hardening (Linux) mencakup Setup Lab Proxmox & Tailscale, PAM, Audit Exposed Services, Hardening Default Service Config, Network/Kernel Security, serta Logging & Auditd."
+language = "id"
+src = "src"
+
+[build]
+build-dir = "book"
+create-missing = false
+
+[output.html]
+default-theme = "light"
+preferred-dark-theme = "navy"
+smart-punctuation = true
+additional-css = ["theme/custom.css"]
+additional-js = ["theme/mermaid-init.js"]
+
+[output.html.fold]
+enable = true
+level = 0
+
+[output.html.search]
+enable = true
+limit-results = 30
+teaser-word-count = 30
