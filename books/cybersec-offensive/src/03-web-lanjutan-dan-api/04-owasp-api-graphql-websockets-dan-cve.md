@@ -1,4 +1,4 @@
-# 3.3 OWASP API Top 10, GraphQL, WebSockets, Dependency Confusion, & CVE
+# 3.4 OWASP API Top 10, GraphQL, WebSockets, Dependency Confusion, & CVE
 
 > **Target Belajar**: Mengenal standar **OWASP API Security Top 10**, teknik pengujian **GraphQL** & **WebSockets**, konsep serangan rantai pasok **Dependency Confusion**, serta alur analisis **CVE** di lab.
 
@@ -55,7 +55,7 @@ Ketika menemukan komponen perangkat lunak versi lama di server lab (misal dari b
 
 ---
 
-## Latihan & Evaluasi 3.3
+## Latihan & Evaluasi 3.4
 
 1. Apa perbedaan antara **API1 (BOLA)** dan **API5 (BFLA)** pada OWASP API Security Top 10?
 2. Mengapa validasi header `Origin` sangat penting pada proses *handshake* **WebSockets**?

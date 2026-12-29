@@ -1,4 +1,4 @@
-# 3.2 HTTP Request Smuggling, HPP, Race Condition, & Business Logic
+# 3.3 HTTP Request Smuggling, HPP, Race Condition, & Business Logic
 
 > **Target Belajar**: Memahami celah keamanan yang muncul bukan dari satu baris kode injeksi, melainkan dari **ketidakcocokan arsitektur HTTP**, **eksekusi paralel (*concurrency*)**, dan **cacat alur logika bisnis**.
 
@@ -56,7 +56,7 @@ Celah yang timbul dari asumsi keliru pengembang terhadap alur kerja aplikasi (*w
 
 ---
 
-## Latihan & Evaluasi 3.2
+## Latihan & Evaluasi 3.3
 
 1. Apa perbedaan utama antara skenario **CL.TE** dan **TE.CL** pada HTTP Request Smuggling?
 2. Bagaimana *Row-Level Locking* di database mencegah celah **Race Condition** pada transaksi saldo?
