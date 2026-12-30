@@ -69,6 +69,15 @@
       "label": "Cyber Security & Persiapan Kompetisi (LKS / CTF)",
       "entries": [
         {
+          "slug": "cybersec-linux-basics/",
+          "href": "./cybersec-linux-basics/",
+          "type": "book",
+          "info": "buku-00 · 5 mod",
+          "title": "Pengenalan Sistem Operasi Linux (Fondasi Pemula LKS)",
+          "topics": "Terminal & FHS · Manipulasi File, find/grep & Piping · User, sudo, Permission rwx & SUID · Proses, systemd & Cron · IP, ss -tulpn, UFW · Log & Mini-Lab",
+          "keywords": "cyber security lks pemula kelas 10 linux basics terminal bash fhs ls find grep piping user group sudo chmod chown suid ps systemd systemctl cron ip ss port ufw firewall log auth journalctl awk"
+        },
+        {
           "slug": "cybersec-infra/",
           "href": "./cybersec-infra/",
           "type": "book",

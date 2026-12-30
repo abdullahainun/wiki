@@ -1,0 +1,26 @@
+[book]
+title = "Cyber Security 00: Pengenalan Sistem Operasi Linux — Ainun's Wiki"
+authors = ["SMK Maskumambang", "Ainun Abdullah"]
+description = "Modul fondasi sistem operasi Linux khusus pemula (Kelas 10) sebagai bekal wajib sebelum masuk ke Infrastructure Hardening, Red Team CTF, dan Blue Team/SOC LKS Cyber Security."
+language = "id"
+src = "src"
+
+[build]
+build-dir = "book"
+create-missing = false
+
+[output.html]
+default-theme = "light"
+preferred-dark-theme = "navy"
+smart-punctuation = true
+additional-css = ["theme/custom.css"]
+additional-js = ["theme/mermaid-init.js"]
+
+[output.html.fold]
+enable = true
+level = 0
+
+[output.html.search]
+enable = true
+limit-results = 30
+teaser-word-count = 30
